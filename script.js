@@ -40,7 +40,7 @@ const CONTENT = {
   ],
 
   contactLine: "작업 문의는 카카오톡 오픈채팅으로 편하게 남겨 주세요.",
-  email: "goldrt@naver.com",
+  email: "jellysoft00@gmail.com",
   kakao: "https://open.kakao.com/o/slyiYXrh",
   kakaoDisplay: "카카오톡 오픈채팅",
   phone: "050405513687",        // 안심번호 · 숫자만
