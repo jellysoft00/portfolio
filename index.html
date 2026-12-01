@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- SEO:START  (배포 주소가 정해지면 canonical · og:url · og:image 를 절대 주소로 추가하세요) -->
+  <title>소문난다 · AI 영상 &amp; 숏폼·롱폼 제작 포트폴리오</title>
+  <meta name="description" content="소문난다는 AI 영상, 쇼핑 쇼츠, 영화·드라마 숏폼과 롱폼을 만드는 영상 제작자입니다. 작업물을 확인하고 카카오톡으로 문의하세요." />
+  <meta name="author" content="소문난다" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="icon" href="assets/favicon.png" type="image/png" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="소문난다" />
+  <meta property="og:title" content="소문난다 · AI 영상 &amp; 숏폼·롱폼 제작 포트폴리오" />
+  <meta property="og:description" content="AI 영상, 쇼핑 쇼츠, 영화·드라마 숏폼과 롱폼을 만드는 영상 제작자 소문난다의 포트폴리오." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="소문난다 · AI 영상 &amp; 숏폼·롱폼 제작 포트폴리오" />
+  <meta name="twitter:description" content="AI 영상, 쇼핑 쇼츠, 영화·드라마 숏폼과 롱폼을 만드는 영상 제작자 소문난다의 포트폴리오." />
+  <!-- SEO:END -->
+  <meta name="theme-color" content="#121110" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://i.ytimg.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip" href="#work">작업물로 건너뛰기</a>
+
+  <!-- Loader: timecode counter -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <span class="loader__rec"><i></i>REC</span>
+    <span class="loader__tc" id="loaderTc">00:00:00:00</span>
+  </div>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="nav__name" href="#top" data-c="name">소문난다</a>
+    <nav class="nav__links" aria-label="메인 메뉴">
+      <a href="#work">작업</a>
+      <a href="#process">과정</a>
+      <a href="#about">소개</a>
+    </nav>
+    <a class="nav__cta" href="#contact">문의하기</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="intro">
+      <!-- 3D background: perspective floor, rotating ring of film frames, light beams -->
+      <div class="scene" id="scene" aria-hidden="true">
+        <div class="scene__glow"></div>
+        <div class="scene__cam" id="sceneCam">
+          <div class="scene__floor"><div class="scene__grid"></div></div>
+          <div class="scene__ring" id="ring3d"></div>
+          <div class="scene__beam b1"></div><div class="scene__beam b2"></div>
+        </div>
+        <div class="scene__fade"></div>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="badge"><i></i>작업 문의 받는 중</p>
+          <h1 class="hero__name" data-c="name">소문난다</h1>
+          <p class="hero__roles" data-c="roles">AI 영상 · 쇼핑 쇼츠 · 영화 드라마 숏폼 제작 · 롱폼 제작</p>
+          <p class="hero__tagline" data-c="tagline">소문나는 영상, 소문난다가 만듭니다.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary" href="#work">작업물 보기</a>
+            <a class="btn btn--ghost" href="#contact">문의하기</a>
+          </div>
+          <ul class="tools" id="tools" aria-label="사용 프로그램"></ul>
+        </div>
+      </div>
+
+      <div class="hero__card" id="stage">
+        <svg class="lanyard" aria-hidden="true">
+          <path id="strapPath" class="lanyard__strap" d="" />
+          <text class="lanyard__text"><textPath href="#strapPath" id="strapText"></textPath></text>
+        </svg>
+        <div class="card" id="card" role="img" aria-label="명함 카드. 끌어서 움직일 수 있어요." data-cursor>
+          <div class="card__inner">
+            <div class="card__clip" aria-hidden="true"><span></span></div>
+            <div class="card__slot" aria-hidden="true"></div>
+            <div class="card__head"><span>CREW PASS</span><span class="card__rec"><i></i>REC</span></div>
+            <div class="card__photo">
+              <img id="cardPhoto" alt="소문난다" draggable="false" />
+              <span class="card__corner tl"></span><span class="card__corner tr"></span>
+              <span class="card__corner bl"></span><span class="card__corner br"></span>
+            </div>
+            <div class="card__role" id="cardRole"></div>
+            <div class="card__name" id="cardName"></div>
+            <div class="card__foot" aria-hidden="true"><span class="card__code" id="cardCode"></span><span class="card__bars"></span></div>
+            <div class="card__holo" aria-hidden="true"></div>
+          </div>
+        </div>
+        <p class="hint" id="hint" aria-hidden="true">카드를 잡아 보세요 ↑</p>
+      </div>
+
+      <!-- SKILLS STRIP (bottom of the hero screen) -->
+      <div class="strip" aria-label="분야">
+        <div class="strip__track" id="strip"></div>
+      </div>
+    </section>
+
+    <!-- 01 WORK: long-form -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="label">01 — 작업물 · AI 영상</p>
+            <h2 class="h2">끝까지 보게 만드는 영상.</h2>
+          </div>
+          <div class="rail-arrows">
+            <button class="arrow" type="button" data-rail="long" data-dir="-1" aria-label="이전 작업물"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button class="arrow" type="button" data-rail="long" data-dir="1" aria-label="다음 작업물"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+        <div class="rail rail--long" id="rail-long"></div>
+      </div>
+    </section>
+
+    <!-- 01 WORK: shorts -->
+    <section class="section" id="shorts">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="label">01 — 작업물 · 쇼츠 <span class="label__tag">9:16</span></p>
+            <h2 class="h2">스크롤을 멈추게 하는 쇼츠.</h2>
+          </div>
+          <div class="rail-arrows">
+            <button class="arrow" type="button" data-rail="short" data-dir="-1" aria-label="이전 쇼츠"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button class="arrow" type="button" data-rail="short" data-dir="1" aria-label="다음 쇼츠"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
+        </div>
+        <div class="rail rail--short" id="rail-short"></div>
+      </div>
+    </section>
+
+    <!-- 02 PROCESS -->
+    <section class="section process" id="process">
+      <div class="wrap">
+        <p class="label">02 — 작업 과정</p>
+        <h2 class="h2">영상이 완성되는 과정.</h2>
+        <div class="tl-stage">
+          <div class="timeline" id="timeline" aria-hidden="true">
+            <div class="timeline__ruler"></div>
+            <div class="track"><span class="track__name">V2</span><div class="track__lane"><b style="left:8%;width:14%" class="clip c-gfx">Title</b><b style="left:40%;width:18%" class="clip c-gfx">Lower third</b><b style="left:74%;width:12%" class="clip c-gfx">FX</b></div></div>
+            <div class="track"><span class="track__name">V1</span><div class="track__lane"><b style="left:0;width:22%" class="clip c-v">A-roll</b><b style="left:22.5%;width:16%" class="clip c-v">B-roll</b><b style="left:39%;width:26%" class="clip c-v">Interview</b><b style="left:65.5%;width:20%" class="clip c-v">Montage</b><b style="left:86%;width:14%" class="clip c-v">Outro</b></div></div>
+            <div class="track"><span class="track__name">A1</span><div class="track__lane"><b style="left:0;width:65%" class="clip c-a">Dialogue</b><b style="left:66%;width:34%" class="clip c-a">VO</b></div></div>
+            <div class="track"><span class="track__name">A2</span><div class="track__lane"><b style="left:4%;width:92%" class="clip c-m">Music bed</b></div></div>
+            <div class="playhead" id="playhead"><span></span></div>
+          </div>
+        </div>
+        <ol class="steps" id="steps"></ol>
+      </div>
+    </section>
+
+    <!-- 03 ABOUT -->
+    <section class="section" id="about">
+      <div class="wrap about">
+        <div class="reveal" id="reveal">
+          <div class="reveal__frame" id="frame">
+            <img id="normal" alt="소문난다" draggable="false" />
+            <div class="reveal__hero" id="heroLayer"><img id="hero" alt="" draggable="false" /></div>
+            <span class="reveal__ring" id="ring"></span>
+          </div>
+          <p class="reveal__hint">사진에 마우스를 올려 보세요 · 폰은 누르고 드래그</p>
+        </div>
+        <div class="about__text">
+          <p class="label">03 — 소개</p>
+          <h2 class="h2" data-c="aboutTitle">소문나는 영상을 만듭니다.</h2>
+          <p class="about__bio" data-c="about">소문난다는 AI 영상, 쇼핑 쇼츠, 영화·드라마 숏폼과 롱폼을 만드는 영상 제작자입니다. 기획부터 편집까지 한 번에, 보는 사람이 끝까지 보게 되는 영상을 목표로 합니다.</p>
+          <ul class="pills" id="strengths" aria-label="강점"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 CONTACT -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <p class="label">04 — 문의</p>
+        <div class="contact">
+          <h2 class="contact__title">같이 소문날 영상, 만들어 볼까요?</h2>
+          <p class="contact__sub" data-c="contactLine">Tell me about your video. I usually reply within a day.</p>
+          <div class="contact__rows" id="contactRows"></div>
+          <img class="contact__banner" src="assets/banner.webp" alt="소문난다 · 숏폼 · 롱폼 · 채널 관리 · 광고대행 · 문의 QR" width="1200" height="675" loading="lazy" />
+        </div>
+        <footer class="footer">
+          <span>© <span id="year"></span> <span data-c="name">소문난다</span></span>
+          <span>3D 버튼: Venom Button by exteestudio (MIT) · 템플릿: brazilsingh (MIT)</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3D "let's collab" goo button (loads last) -->
+  <iframe class="venom-frame" id="venomFrame" title="함께 해요 버튼" aria-hidden="true" tabindex="-1"></iframe>
+  <a class="venom-hit" id="venomHit" href="#contact" data-cursor>함께 해요</a>
+
+  <!-- Cursor follower -->
+  <div class="cursor" id="cursor" aria-hidden="true"><i class="cursor__halo"></i><i class="cursor__ring"></i><i class="cursor__dot"></i></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
