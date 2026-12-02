@@ -5,6 +5,7 @@ const WORKS = {
   // 소개 옆 AI 영상 릴에 돌려 보여줄 영상 (파일 ID)
   showcase: ["1lfxeUCWmTBHl1PFp-AZl5wfFYOsL3eG7", "19VzyslSaisX3lYMhqHYjGV7KKmuvDeSc", "1I_DGAXYsDgaSVp18OUNQNfpoAwEO4o3Y", "1jnf878F6oMY6mb3oDSSS6ZqrhHWb7NaT", "1jydWa24y8CCSzkDOc1BAAyX2R2rS30O6", "1hg2p9BzY2mMJ1Mk8rrjuE3YS3vxPbKCK"],
   folders: {
+    star: "https://drive.google.com/drive/folders/1XtMV_Qdz-5ZNhGU4CKbQB0KM1PPsEGAC",
     ai: "https://drive.google.com/drive/folders/1P1i24B9g29LB0NZ_-57-lVNJ_AVmAWng?usp=sharing",
     shop: "https://drive.google.com/drive/folders/1HtRkTFAUYrJT6D4He0aoj6uU0zVh_c8e?usp=drive_link",
   },
@@ -26,6 +27,16 @@ const WORKS = {
         { id: "1AcZIdYrPYJcQp1pkOUwXI0qf1kON6U9u", t: {"ko": "어깨에 걸었더니 손이 올라온 정체", "en": "어깨에 걸었더니 손이 올라온 정체", "ja": "어깨에 걸었더니 손이 올라온 정체"} },
         { id: "1xsw0-hxKivk8IfdwLXMxPCcGfziU9q1E", t: {"ko": "THIS KEYBOARD SOUND COSTS HOW MUCH?", "en": "THIS KEYBOARD SOUND COSTS HOW MUCH?", "ja": "THIS KEYBOARD SOUND COSTS HOW MUCH?"} },
         { id: "1SqzKfROeTRX_B6Ic14E5GvnVr9k11hDR", t: {"ko": "THIS PINK JELLY ISN'T DYED?!", "en": "THIS PINK JELLY ISN'T DYED?!", "ja": "THIS PINK JELLY ISN'T DYED?!"} },
+      ],
+    },
+    {
+      id: "star", ratio: "v",   // v = 세로 9:16 · h = 가로 16:9
+      name: {"ko": "스타 예능", "en": "Star Variety Shorts", "ja": "スターバラエティショート"},
+      items: [
+        { id: "1znXHejocivZK0CsuOWtxefc95Remslf9", t: {"ko": "USJ 교복 무대, 카르멘만 보였던 이유", "en": "USJ school-uniform stage: why all eyes were on Carmen", "ja": "USJ制服ステージ、カルメンしか目に入らなかった理由"} },
+        { id: "1UmD--iMLjE54u6W3cxMUP8Z4lQFZS2Ta", t: {"ko": "뮤뱅 MC 방지민이 무대에선 반칙인 이유", "en": "Music Bank MC 방지민: why she is unfair on stage", "ja": "ミュージックバンクMC 방지민、ステージでは反則な理由"} },
+        { id: "18Fp9qiN2KC7JIcVn5Rt6zDgwdD5Zioju", t: {"ko": "베이비몬스터 고음에 소름", "en": "BABYMONSTER's high notes give goosebumps", "ja": "BABYMONSTERの高音に鳥肌"} },
+        { id: "1sHcrSdCXso2B7YigtcCIKYUywpgraRyn", t: {"ko": "빅뱅 기립 라이브 소름", "en": "BIGBANG's standing-ovation live gives chills", "ja": "BIGBANGのスタンディングライブに鳥肌"} },
       ],
     },
     {
@@ -55,9 +66,10 @@ const WORKS = {
       id: "mood", ratio: "h",   // v = 세로 9:16 · h = 가로 16:9
       name: {"ko": "무드·분위기 영상", "en": "Mood & Ambient Video", "ja": "ムード・アンビエント映像"},
       items: [
+        { id: "1yV5p0JOPtT563gbJaBtXEZXs8vl1iGmh", t: {"ko": "눈 내리는 마을의 마차", "en": "Carriage in a snowy village", "ja": "雪の町の馬車"} },
+        { id: "1YhLY7Px7WvSwT5rXz4rMhAKc1whfGBnv", t: {"ko": "다리 위의 크리스마스 마차", "en": "Christmas carriage on the bridge", "ja": "橋の上のクリスマスの馬車"} },
         { id: "1lfxeUCWmTBHl1PFp-AZl5wfFYOsL3eG7", t: {"ko": "크리스마스 벽난로", "en": "Christmas fireplace", "ja": "クリスマスの暖炉"} },
         { id: "1jnf878F6oMY6mb3oDSSS6ZqrhHWb7NaT", t: {"ko": "눈 내리는 창가의 피아노", "en": "Piano by a snowy window", "ja": "雪の窓辺のピアノ"} },
-        { id: "1qbATTFMnC2WPUN6vYAuhFz2NOxAbEmQc", t: {"ko": "눈 오는 밤의 마구간", "en": "Stable on a snowy night", "ja": "雪の夜の厩舎"} },
         { id: "1hg2p9BzY2mMJ1Mk8rrjuE3YS3vxPbKCK", t: {"ko": "공방의 양초", "en": "Candle workshop", "ja": "工房のキャンドル"} },
         { id: "1Qjlkp5xcS8NZTCr0hCY3XNnB1bmglgZB", t: {"ko": "양초 심지 손질", "en": "Trimming a candle wick", "ja": "キャンドルの芯を整える"} },
       ],
