@@ -586,3 +586,21 @@ html[lang="ko"] body, html[lang="en"] body { word-break: keep-all; }
 .inq label.inq__row { display: grid; grid-template-columns: 6.2em 1fr; align-items: center; gap: 10px; margin-bottom: 8px; }
 .inq label.inq__row > span { margin: 0; line-height: 1.25; }
 @media (max-width: 420px) { .inq label.inq__row { grid-template-columns: 5.2em 1fr; gap: 8px; } }
+
+/* ===== 명함 카드(태그) 색: 흰색 -> 배경과 어울리는 보라 ===== */
+.card__inner { color: var(--text);
+  background: radial-gradient(120% 80% at 0% 0%, rgba(160,124,255,.42) 0%, transparent 62%), radial-gradient(90% 70% at 100% 100%, rgba(236,72,153,.2), transparent 60%), linear-gradient(165deg, #2b1f55 0%, #17112c 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 -2px 0 rgba(0,0,0,.28) inset, 0 0 0 1px rgba(160,124,255,.3), 0 30px 60px -20px rgba(0,0,0,.8), 0 10px 20px -10px rgba(0,0,0,.5); }
+.card__inner::before, .card__inner::after { background: radial-gradient(circle, rgba(255,255,255,.16) 2px, transparent 2.5px) 0 0 / 6px 12px repeat-y; }
+.card__head { color: rgba(236,230,255,.62); }
+.card__photo { background: radial-gradient(90% 70% at 50% 100%, rgba(160,124,255,.5), transparent 70%), linear-gradient(180deg, #3a2c6b, #231a45); }
+.card__corner { border-color: rgba(255,255,255,.7); }
+.card__code { color: rgba(236,230,255,.5); }
+.card__bars { background: repeating-linear-gradient(90deg, #ece6ff 0 2px, transparent 2px 3px, #ece6ff 3px 4px, transparent 4px 7px, #ece6ff 7px 10px, transparent 10px 11px); }
+.card__holo { opacity: .38; }
+
+/* ===== 일본어 줄바꿈: 끊어도 되는 자리(문절)에서만 · 줄 머리에 구두점·작은 글자 금지(금칙) ===== */
+html[lang="ja"] body { line-break: strict; word-break: keep-all; overflow-wrap: break-word; }
+html[lang="ja"] :is(h1, h2, h3, .hero__tagline, .contact__title, .about__bio, .contact__sub, .inq__sub, .inq__notice dd) { text-wrap: balance; }
+html[lang="ja"] .contact__title { max-width: 13em; }
+html[lang="ja"] .about__bio { max-width: 28em; }

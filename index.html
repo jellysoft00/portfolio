@@ -137,6 +137,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://i.ytimg.com" />
+  <link rel="preconnect" href="https://drive.google.com" crossorigin />
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin />
+  <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -303,7 +306,7 @@
       <div class="wrap">
         <p class="label" data-t="contact_label">04 — 문의</p>
         <div class="contact">
-          <h2 class="contact__title" data-t="contact_title">같이 입소문 날 영상, 만들어 볼까요?</h2>
+          <h2 class="contact__title" data-t="contact_title">같이 팡팡 터지는 영상, 만들어 볼까요?</h2>
           <p class="contact__sub" data-c="contactLine">Tell me about your video. I usually reply within a day.</p>
           <a class="btn btn--primary contact__form" id="formBtn" target="_blank" rel="noopener" data-cursor><span data-t="form_btn">문의 폼 작성하기</span></a>
           <div class="contact__rows" id="contactRows"></div>
@@ -331,7 +334,7 @@
       <h3 id="inqTitle" data-t="inq_title">문의 남기기</h3>
       <p class="inq__sub" data-t="inq_sub">남겨 주시면 확인 후 연락드릴게요.</p>
       <label class="inq__row"><span><span data-t="inq_name">이름</span> <b>*</b></span><input name="name" maxlength="40" autocomplete="name" required></label>
-      <label class="inq__row"><span><span data-t="inq_phone">연락처</span> <b>*</b></span><input name="phone" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="15" autocomplete="tel" data-t-ph="inq_phone_ph" required></label>
+      <label class="inq__row"><span><span data-t="inq_phone">연락처</span> <b>*</b></span><input name="phone" type="tel" inputmode="tel" pattern="[0-9+\-\s]*" maxlength="20" autocomplete="tel" data-t-ph="inq_phone_ph" required></label>
       <label class="inq__row"><span data-t="inq_email">이메일 (선택)</span><input name="email" type="email" inputmode="email" maxlength="80" autocomplete="email" data-t-ph="inq_email_ph"></label>
       <label><span><span data-t="inq_msg">문의 내용</span> <b>*</b></span><textarea name="message" rows="3" maxlength="3000" data-t-ph="inq_msg_ph" required></textarea></label>
       <label class="inq__file"><span data-t="inq_files">첨부 서류 (선택)</span><input type="file" id="inqFiles" multiple accept=".pdf,.doc,.docx,.hwp,.hwpx,.xls,.xlsx,.ppt,.pptx,.txt,.png,.jpg,.jpeg,.zip"><small data-t="inq_files_hint">PDF · 문서 · 이미지 · ZIP / 파일당 10MB, 최대 5개(합계 15MB)</small></label>

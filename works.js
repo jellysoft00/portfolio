@@ -1,6 +1,7 @@
 /* 작업물 목록 (구글 드라이브 영상) — 장르별 · id = 드라이브 파일 ID.
    영상 추가: 해당 장르 items 에 { id: "파일ID", t: { ko, en, ja } } 한 줄을 넣으면 된다. */
 const WORKS = {
+  showcaseMs: 2400,   // 소개 옆 릴: 다음 장면으로 넘어가는 간격(밀리초) — 줄이면 더 빨라진다
   // 소개 옆 AI 영상 릴에 돌려 보여줄 영상 (파일 ID)
   showcase: ["1lfxeUCWmTBHl1PFp-AZl5wfFYOsL3eG7", "19VzyslSaisX3lYMhqHYjGV7KKmuvDeSc", "1I_DGAXYsDgaSVp18OUNQNfpoAwEO4o3Y", "1jnf878F6oMY6mb3oDSSS6ZqrhHWb7NaT", "1jydWa24y8CCSzkDOc1BAAyX2R2rS30O6", "1hg2p9BzY2mMJ1Mk8rrjuE3YS3vxPbKCK"],
   folders: {
@@ -12,10 +13,10 @@ const WORKS = {
       id: "issue", ratio: "v",   // v = 세로 9:16 · h = 가로 16:9
       name: {"ko": "연예인 이슈 쇼츠", "en": "Celebrity Issue Shorts", "ja": "芸能人トピックショート"},
       items: [
-        { id: "1vt3WzIv8zz2t1tzSWikMpBYuGUijrlMa", t: {"ko": "4년 열애 끝낸 아이유 이종석, 결별 3개월 만에 첫 포토월", "en": "4년 열애 끝낸 아이유 이종석, 결별 3개월 만에 첫 포토월", "ja": "4년 열애 끝낸 아이유 이종석, 결별 3개월 만에 첫 포토월"} },
-        { id: "1TCAIpldfHuAg82xmrcJ4P1D5RAcMcIbw", t: {"ko": "팬한테 저격당한 리센느, 열흘 만에 방탄 지민까지 제쳤다", "en": "팬한테 저격당한 리센느, 열흘 만에 방탄 지민까지 제쳤다", "ja": "팬한테 저격당한 리센느, 열흘 만에 방탄 지민까지 제쳤다"} },
-        { id: "11QgiwrJzQSNqKcq1ENZzuAfwChAm6i2f", t: {"ko": "신인감독 김연경 작전타임에 터진 한마디의 정체", "en": "신인감독 김연경 작전타임에 터진 한마디의 정체", "ja": "신인감독 김연경 작전타임에 터진 한마디의 정체"} },
-        { id: "1NBfGEdrbOxQm-UimAERiSB7Gg7tdfPkh", t: {"ko": "수수료 8억에서 714억으로, 지드래곤 빅뱅 완전체의 숫자", "en": "수수료 8억에서 714억으로, 지드래곤 빅뱅 완전체의 숫자", "ja": "수수료 8억에서 714억으로, 지드래곤 빅뱅 완전체의 숫자"} },
+        { id: "1vt3WzIv8zz2t1tzSWikMpBYuGUijrlMa", yt: "dHUB6D5SE7A", t: {"ko": "4년 열애 끝낸 아이유 이종석, 결별 3개월 만에 첫 포토월", "en": "4년 열애 끝낸 아이유 이종석, 결별 3개월 만에 첫 포토월", "ja": "4년 열애 끝낸 아이유 이종석, 결별 3개월 만에 첫 포토월"} },
+        { id: "1TCAIpldfHuAg82xmrcJ4P1D5RAcMcIbw", yt: "qmVjGZN-Cds", t: {"ko": "팬한테 저격당한 리센느, 열흘 만에 방탄 지민까지 제쳤다", "en": "팬한테 저격당한 리센느, 열흘 만에 방탄 지민까지 제쳤다", "ja": "팬한테 저격당한 리센느, 열흘 만에 방탄 지민까지 제쳤다"} },
+        { id: "11QgiwrJzQSNqKcq1ENZzuAfwChAm6i2f", yt: "P0gHboErRpA", t: {"ko": "신인감독 김연경 작전타임에 터진 한마디의 정체", "en": "신인감독 김연경 작전타임에 터진 한마디의 정체", "ja": "신인감독 김연경 작전타임에 터진 한마디의 정체"} },
+        { id: "1NBfGEdrbOxQm-UimAERiSB7Gg7tdfPkh", yt: "LaeYV3qGbYM", t: {"ko": "수수료 8억에서 714억으로, 지드래곤 빅뱅 완전체의 숫자", "en": "수수료 8억에서 714억으로, 지드래곤 빅뱅 완전체의 숫자", "ja": "수수료 8억에서 714억으로, 지드래곤 빅뱅 완전체의 숫자"} },
       ],
     },
     {
