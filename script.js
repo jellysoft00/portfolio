@@ -19,7 +19,7 @@ const CONTENT = {
   strengths: ["AI 영상", "숏폼 · 롱폼", "쇼핑 쇼츠"],
 
   photos: {
-    card: "assets/me-front.webp",   // ID card photo
+    card: "assets/card-photo.webp", // 명함 사진 (칸 214x193 → 642x579 로 미리 줄임)
     normal: "assets/me-front.webp", // About photo, normal version
     hero: "assets/me-mask.webp",    // About photo, Venom version (same size and framing as normal)
   },
@@ -41,10 +41,11 @@ const CONTENT = {
 
   contactLine: "작업 문의는 카카오톡 오픈채팅으로 편하게 남겨 주세요.",
   email: "jellysoft00@gmail.com",
+  form: "https://forms.gle/JuBP3RWA7Zo4UAQg7",   // 문의 폼 (구글 폼)
   kakao: "https://open.kakao.com/o/slyiYXrh",
   kakaoDisplay: "카카오톡 오픈채팅",
-  phone: "+8250405513687",       // 안심번호 0504-0551-3687 · 국제 형식(+82, 앞 0 뺌)
-  phoneDisplay: "+82 504-0551-3687",
+  phone: "050405513687",        // 안심번호 · 숫자만 (+82 를 붙이면 전화가 안 걸려서 국내 번호 그대로)
+  phoneDisplay: "0504-0551-3687",
   telegram: "https://t.me/goldie3640",
   telegramDisplay: "@goldie3640",
 
@@ -73,7 +74,7 @@ const LANG_PACKS = {
       banner_alt: "소문난다 · 숏폼 · 롱폼 · 채널 관리 · 광고대행 · 문의 QR",
       footer_credit: "템플릿: brazilsingh (MIT)", venom_title: "함께 해요 버튼",
       drive_go: "작업물 보러 가기", drive_open: (t) => `${t} 열기 (새 창)`,
-      k_kakao: "카카오톡", k_telegram: "텔레그램", k_phone: "연락처", k_email: "이메일", copy: "복사", copied: "이메일을 복사했어요",
+      form_btn: "문의 폼 작성하기", k_kakao: "카카오톡", k_telegram: "텔레그램", k_phone: "연락처", k_email: "이메일", copy: "복사", copied: "이메일을 복사했어요",
     },
   },
   en: {
@@ -111,7 +112,7 @@ const LANG_PACKS = {
       banner_alt: "소문난다 · short-form · long-form · channel management · ad agency · contact QR",
       footer_credit: "Template: brazilsingh (MIT)", venom_title: "Collab button",
       drive_go: "View the work", drive_open: (t) => `Open ${t} (new window)`,
-      k_kakao: "KakaoTalk", k_telegram: "Telegram", k_phone: "Phone", k_email: "Email", copy: "Copy", copied: "Email copied",
+      form_btn: "Send an inquiry", k_kakao: "KakaoTalk", k_telegram: "Telegram", k_phone: "Phone", k_email: "Email", copy: "Copy", copied: "Email copied",
     },
   },
   ja: {
@@ -149,7 +150,7 @@ const LANG_PACKS = {
       banner_alt: "소문난다 · ショート · 長尺 · チャンネル管理 · 広告代行 · お問い合わせQR",
       footer_credit: "テンプレート: brazilsingh (MIT)", venom_title: "コラボボタン",
       drive_go: "作品を見る", drive_open: (t) => `${t}を開く（新しいウィンドウ）`,
-      k_kakao: "カカオトーク", k_telegram: "テレグラム", k_phone: "電話", k_email: "メール", copy: "コピー", copied: "メールアドレスをコピーしました",
+      form_btn: "お問い合わせフォーム", k_kakao: "カカオトーク", k_telegram: "テレグラム", k_phone: "電話", k_email: "メール", copy: "コピー", copied: "メールアドレスをコピーしました",
     },
   },
 };
@@ -298,14 +299,30 @@ document.querySelectorAll(".arrow").forEach((b) => {
   update();
 });
 
+/* 태극기 아이콘 (이모지 국기는 윈도우에서 글자 KR 로 보여서 직접 그린다) */
+const FLAG_KR = (() => {
+  const bar = (y, broken, hue) => broken
+    ? `<rect x="-2.8" y="${y}" width="2.4" height="1.2" fill="${hue}"/><rect x=".4" y="${y}" width="2.4" height="1.2" fill="${hue}"/>`
+    : `<rect x="-2.8" y="${y}" width="5.6" height="1.2" fill="${hue}"/>`;
+  const tri = (cx, cy, rot, pat) => `<g transform="translate(${cx} ${cy}) rotate(${rot})">${pat.map((b, i) => bar(-2.5 + i * 1.95, b, "#111")).join("")}</g>`;
+  return `<svg class="crow__ico flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#fff"/>`
+    + `<g transform="translate(15 10) rotate(-34)"><circle r="4.8" fill="#0047a0"/><path d="M-4.8 0A4.8 4.8 0 0 1 4.8 0A2.4 2.4 0 0 1 0 0A2.4 2.4 0 0 0 -4.8 0Z" fill="#cd2e3a"/></g>`
+    + tri(5.6, 4.1, -56.3, [false, false, false]) + tri(24.4, 15.9, -56.3, [true, true, true])
+    + tri(24.4, 4.1, 56.3, [true, false, true]) + tri(5.6, 15.9, 56.3, [false, true, false]) + `</svg>`;
+})();
+
 /* ---------- Contact ---------- */
+{
+  const fb = $("#formBtn");
+  if (CONTENT.form) { fb.href = CONTENT.form; fb.insertAdjacentHTML("beforeend", ` ${ICON.out}`); } else fb.remove();
+}
 const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 1800); };
 {
   const rows = $("#contactRows");
   const row = (k, html) => rows.append(el("div", "crow", `<span class="crow__k">${k}</span>${html}`));
   if (CONTENT.kakao) row(UI.k_kakao, `<a class="crow__v" href="${esc(CONTENT.kakao)}" target="_blank" rel="noopener"><img class="crow__ico" src="assets/katalk-sm.webp" alt="" width="30" height="30">${esc(CONTENT.kakaoDisplay || "오픈채팅")}</a>`);
   if (CONTENT.telegram) row(UI.k_telegram, `<a class="crow__v" href="${esc(CONTENT.telegram)}" target="_blank" rel="noopener"><svg class="crow__ico" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#2aabee"/><path d="M6.5 14.6l15.6-6.1c.7-.3 1.4.2 1.2 1.3l-2.6 12.4c-.2.9-.7 1.1-1.5.7l-4-2.9-1.9 1.9c-.2.2-.4.4-.8.4l.3-4.1 7.4-6.7c.3-.3-.1-.5-.5-.2l-9.2 5.8-4-1.2c-.9-.3-.9-.9.2-1.3z" fill="#fff"/></svg>${esc(CONTENT.telegramDisplay || "Telegram")}</a>`);
-  if (CONTENT.phone) row(UI.k_phone, `<a class="crow__v" href="tel:${esc(CONTENT.phone)}">${esc(CONTENT.phoneDisplay || CONTENT.phone)}</a>`);
+  if (CONTENT.phone) row(UI.k_phone, `<a class="crow__v" href="tel:${esc(CONTENT.phone)}">${FLAG_KR}${esc(CONTENT.phoneDisplay || CONTENT.phone)}</a>`);
   if (CONTENT.email) {
     row(UI.k_email, `<a class="crow__v" href="mailto:${esc(CONTENT.email)}">${esc(CONTENT.email)}</a><button class="copy" type="button" data-cursor>${ICON.copy}${esc(UI.copy)}</button>`);
     rows.lastChild.querySelector(".copy").addEventListener("click", async () => {

@@ -408,7 +408,7 @@ html.has-cursor .cursor { display: block; }
 
 /* 카카오 아이콘 · 문의 배너 */
 .crow__ico { width: 30px; height: 30px; border-radius: 8px; vertical-align: -6px; margin-right: 12px; }
-.contact__banner { display: block; width: min(100%, 560px); height: auto; margin-top: clamp(18px, 3vh, 30px); border-radius: 16px; border: 1px solid rgba(20,19,18,.12); }
+.contact__banner { display: block; width: min(100%, 360px); height: auto; margin-top: clamp(18px, 3vh, 30px); border-radius: 16px; border: 1px solid rgba(20,19,18,.12); }
 .crow__v:has(.crow__ico) { display: inline-flex; align-items: center; }
 .crow__ico { vertical-align: middle; flex: none; }
 .card__role { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -440,3 +440,8 @@ html[lang="ko"] body, html[lang="en"] body { word-break: keep-all; }
 .venom-hit:hover { transform: translateY(-3px); background: var(--accent); }
 .venom-hit.hide { opacity: 0; pointer-events: none; transform: translateY(14px); }
 @media (max-width: 700px) { .venom-hit { right: 14px; bottom: 14px; height: 46px; padding: 0 20px; font-size: 15px; } }
+.crow__ico.flag { width: 45px; height: 30px; border-radius: 3px; vertical-align: -4px; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+
+/* 문의 폼 버튼 */
+.contact__form { margin-top: clamp(16px, 3vh, 26px); min-height: 52px; padding: 0 28px; font-size: 16px; gap: 8px; }
+.contact__form svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
