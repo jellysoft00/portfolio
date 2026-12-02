@@ -283,13 +283,11 @@
     <!-- 03 ABOUT -->
     <section class="section" id="about">
       <div class="wrap about">
-        <div class="reveal" id="reveal">
-          <div class="reveal__frame" id="frame">
-            <img id="normal" alt="BuzzPop" draggable="false" />
-            <div class="reveal__hero" id="heroLayer"><img id="hero" alt="" draggable="false" /></div>
-            <span class="reveal__ring" id="ring"></span>
-          </div>
-          <p class="reveal__hint" data-t="reveal_hint">사진에 마우스를 올려 보세요 · 폰은 누르고 드래그</p>
+        <div class="showcase" id="showcase" role="group" aria-label="AI video reel">
+          <div class="showcase__slides" id="showSlides"></div>
+          <div class="showcase__shade" aria-hidden="true"></div>
+          <div class="showcase__brand"><img src="assets/loader-logo.png" alt="" width="52" height="52" /><span><b data-c="name">BuzzPop</b><small data-t="showcase_cap">AI 영상 릴 · 눌러서 재생</small></span></div>
+          <div class="showcase__dots" id="showDots" aria-hidden="true"></div>
         </div>
         <div class="about__text">
           <p class="label" data-t="about_label">03 — 소개</p>
@@ -332,24 +330,27 @@
       <button type="button" class="inq__x" id="inqClose" aria-label="닫기" data-t-aria="inq_close">×</button>
       <h3 id="inqTitle" data-t="inq_title">문의 남기기</h3>
       <p class="inq__sub" data-t="inq_sub">남겨 주시면 확인 후 연락드릴게요.</p>
-      <label><span><span data-t="inq_name">이름</span> <b>*</b></span><input name="name" maxlength="40" autocomplete="name" required></label>
-      <label><span><span data-t="inq_phone">연락처</span> <b>*</b></span><input name="phone" type="tel" inputmode="tel" maxlength="30" autocomplete="tel" data-t-ph="inq_phone_ph" required></label>
-      <label><span><span data-t="inq_msg">문의 내용</span> <b>*</b></span><textarea name="message" rows="5" maxlength="3000" data-t-ph="inq_msg_ph" required></textarea></label>
+      <label class="inq__row"><span><span data-t="inq_name">이름</span> <b>*</b></span><input name="name" maxlength="40" autocomplete="name" required></label>
+      <label class="inq__row"><span><span data-t="inq_phone">연락처</span> <b>*</b></span><input name="phone" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="15" autocomplete="tel" data-t-ph="inq_phone_ph" required></label>
+      <label class="inq__row"><span data-t="inq_email">이메일 (선택)</span><input name="email" type="email" inputmode="email" maxlength="80" autocomplete="email" data-t-ph="inq_email_ph"></label>
+      <label><span><span data-t="inq_msg">문의 내용</span> <b>*</b></span><textarea name="message" rows="3" maxlength="3000" data-t-ph="inq_msg_ph" required></textarea></label>
       <label class="inq__file"><span data-t="inq_files">첨부 서류 (선택)</span><input type="file" id="inqFiles" multiple accept=".pdf,.doc,.docx,.hwp,.hwpx,.xls,.xlsx,.ppt,.pptx,.txt,.png,.jpg,.jpeg,.zip"><small data-t="inq_files_hint">PDF · 문서 · 이미지 · ZIP / 파일당 10MB, 최대 5개(합계 15MB)</small></label>
       <ul class="inq__list" id="inqList"></ul>
       <input type="text" name="website" tabindex="-1" autocomplete="off" class="inq__hp" aria-hidden="true">
       <details class="inq__notice" open>
         <summary data-t="pv_sum">개인정보 수집·이용 안내</summary>
+        <div class="inq__scroll" tabindex="0" role="region" aria-label="개인정보 수집·이용 안내" data-t-aria="pv_sum">
         <dl>
           <dt data-t="pv_purpose_k">수집·이용 목적</dt><dd data-t="pv_purpose">문의 확인 및 답변, 상담·견적 진행</dd>
-          <dt data-t="pv_items_k">수집 항목</dt><dd data-t="pv_items">이름, 연락처, 문의 내용, 첨부 파일(선택)</dd>
+          <dt data-t="pv_items_k">수집 항목</dt><dd data-t="pv_items">이름, 연락처, 이메일(선택), 문의 내용, 첨부 파일(선택)</dd>
           <dt data-t="pv_keep_k">보유·이용 기간</dt><dd data-t="pv_keep">문의 처리가 끝나면 지체 없이 파기합니다. 다만 법령에 따라 보존해야 하는 경우는 그 기간 동안 보관합니다.</dd>
           <dt data-t="pv_refuse_k">동의 거부 권리</dt><dd data-t="pv_refuse">동의를 거부할 수 있습니다. 거부하면 이 문의 창으로는 접수할 수 없으며, 카카오톡·텔레그램·이메일로 문의하실 수 있습니다.</dd>
-          <dt data-t="pv_store_k">보관 장소</dt><dd data-t="pv_store">운영자의 Google 계정(드라이브·스프레드시트·Gmail). Google 서버는 국외에 있을 수 있습니다.</dd>
+          <dt data-t="pv_store_k">보관 장소</dt><dd data-t="pv_store">운영자의 Google 계정(드라이브·스프레드시트·Gmail). 접수 알림 일부는 운영자의 Telegram으로 전송됩니다. 두 서비스의 서버는 국외에 있을 수 있습니다.</dd>
         </dl>
         <p><a href="privacy.html" target="_blank" rel="noopener" id="pvLink" data-t="pv_link">개인정보 처리방침 보기</a></p>
+        </div>
       </details>
-      <label class="inq__consent"><input type="checkbox" name="consent" required><span data-t="inq_consent">위 내용을 확인했으며 개인정보 수집·이용에 동의합니다.</span></label>
+      <label class="inq__consent"><input type="checkbox" name="consent" required checked><span data-t="inq_consent">위 내용을 확인했으며 개인정보 수집·이용에 동의합니다.</span></label>
       <p class="inq__err" id="inqErr" role="alert" hidden></p>
       <button class="btn btn--primary inq__submit" id="inqSubmit" type="submit"><span data-t="inq_submit">보내기</span></button>
     </form>

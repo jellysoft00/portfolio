@@ -1,6 +1,8 @@
 /* 작업물 목록 (구글 드라이브 영상) — 장르별 · id = 드라이브 파일 ID.
    영상 추가: 해당 장르 items 에 { id: "파일ID", t: { ko, en, ja } } 한 줄을 넣으면 된다. */
 const WORKS = {
+  // 소개 옆 AI 영상 릴에 돌려 보여줄 영상 (파일 ID)
+  showcase: ["1lfxeUCWmTBHl1PFp-AZl5wfFYOsL3eG7", "19VzyslSaisX3lYMhqHYjGV7KKmuvDeSc", "1I_DGAXYsDgaSVp18OUNQNfpoAwEO4o3Y", "1jnf878F6oMY6mb3oDSSS6ZqrhHWb7NaT", "1jydWa24y8CCSzkDOc1BAAyX2R2rS30O6", "1hg2p9BzY2mMJ1Mk8rrjuE3YS3vxPbKCK"],
   folders: {
     ai: "https://drive.google.com/drive/folders/1P1i24B9g29LB0NZ_-57-lVNJ_AVmAWng?usp=sharing",
     shop: "https://drive.google.com/drive/folders/1HtRkTFAUYrJT6D4He0aoj6uU0zVh_c8e?usp=drive_link",
