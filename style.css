@@ -408,7 +408,7 @@ html.has-cursor .cursor { display: block; }
 
 /* 카카오 아이콘 · 문의 배너 */
 .crow__ico { width: 30px; height: 30px; border-radius: 8px; vertical-align: -6px; margin-right: 12px; }
-.contact__banner { display: block; width: min(100%, 360px); height: auto; margin-top: clamp(18px, 3vh, 30px); border-radius: 16px; border: 1px solid rgba(20,19,18,.12); }
+.contact__banner { display: block; width: min(100%, 360px); height: auto; filter: drop-shadow(0 14px 24px rgba(0,0,0,.45)); margin-top: clamp(18px, 3vh, 30px); border-radius: 16px; border: 1px solid rgba(20,19,18,.12); }
 .crow__v:has(.crow__ico) { display: inline-flex; align-items: center; }
 .crow__ico { vertical-align: middle; flex: none; }
 .card__role { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -445,3 +445,45 @@ html[lang="ko"] body, html[lang="en"] body { word-break: keep-all; }
 /* 문의 폼 버튼 */
 .contact__form { margin-top: clamp(16px, 3vh, 26px); min-height: 52px; padding: 0 28px; font-size: 16px; gap: 8px; }
 .contact__form svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.crow__ico.flag { object-fit: contain; }
+
+/* ===== 작업물 갤러리 · 장르 탭 ===== */
+.genres { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 clamp(16px, 3vh, 26px); }
+.genres button { appearance: none; border: 1px solid var(--line-2); background: var(--panel); color: var(--body); font: 600 14px var(--sans); padding: 9px 16px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.genres button span { font: 500 11px var(--mono); opacity: .6; margin-left: 7px; }
+.genres button:hover { color: var(--text); border-color: rgba(255,255,255,.3); }
+.genres button[aria-pressed="true"] { background: var(--accent-strong); border-color: transparent; color: #fff; }
+.work-more { margin: 18px 0 0; }
+.work-more a { color: var(--body); text-decoration: none; border-bottom: 1px solid var(--line-2); padding-bottom: 2px; font-size: 14px; }
+.work-more a:hover { color: var(--text); }
+.vid figcaption { -webkit-line-clamp: 2; }
+
+/* ===== 문의 창 ===== */
+.inq { width: min(560px, 94vw); max-height: 92vh; overflow: auto; margin: auto; padding: clamp(22px, 4vw, 34px); border: 1px solid var(--line-2); border-radius: 22px; background: #1d1c1a; color: var(--text); box-shadow: 0 40px 100px -30px rgba(0,0,0,.9); }
+.inq::backdrop { background: rgba(10,10,12,.66); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.inq h3 { margin: 0 0 6px; font-size: 24px; font-weight: 700; letter-spacing: -0.04em; }
+.inq__sub { margin: 0 0 18px; color: var(--body); font-size: 14px; }
+.inq label { display: block; margin: 0 0 14px; font-size: 13px; color: var(--body); }
+.inq label > span { display: block; margin-bottom: 6px; font-weight: 600; }
+.inq label b { color: var(--accent); }
+.inq input[type="text"], .inq input[type="tel"], .inq textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-2); background: #141311; color: var(--text); font: 400 15px var(--sans); }
+.inq textarea { resize: vertical; min-height: 110px; }
+.inq input:focus, .inq textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.inq input[type="file"] { width: 100%; color: var(--body); font-size: 13px; }
+.inq__file small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; }
+.inq__list { list-style: none; margin: -4px 0 12px; padding: 0; display: grid; gap: 6px; }
+.inq__list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; background: #141311; font-size: 13px; }
+.inq__list li small { color: var(--muted); margin-left: 6px; }
+.inq__list button { appearance: none; border: 0; background: transparent; color: var(--accent); cursor: pointer; font-size: 12px; }
+.inq__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.inq .inq__consent { display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; font-size: 12px; }
+.inq .inq__consent input { margin-top: 3px; flex: none; }
+.inq__err { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: rgba(255,80,80,.12); color: #ff9a9a; font-size: 13px; }
+.inq__submit { width: 100%; }
+.inq__submit:disabled { opacity: .6; cursor: default; }
+.inq__x { position: absolute; top: 12px; right: 14px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255,255,255,.06); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
+.inq__done { text-align: center; padding: 10px 0 4px; }
+.inq__row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 18px; }
+
+/* 새 로고(둥근 네모 앱 아이콘) */
+.loader__logo { border-radius: 22%; box-shadow: 0 0 0 6px rgba(124,77,255,.18), 0 18px 50px -12px rgba(124,77,255,.6); }

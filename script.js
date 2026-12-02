@@ -3,19 +3,19 @@
    Empty values ("") are hidden or shown as a placeholder until you fill them.
    ===================================================================== */
 const CONTENT = {
-  name: "소문난다",
+  name: "버즈팝",
   roles: "AI 영상 · 쇼핑 쇼츠 · 영화 드라마 숏폼 제작 · 롱폼 제작",
   cardRole: "AI 영상 · 숏폼 · 롱폼",                      // short job title on the ID card
-  cardCode: "ID · 2026 · SM-01",
-  tagline: "소문나는 영상, 소문난다가 만듭니다.",
-  strapText: "AI VIDEO • SHORTS • LONG-FORM • 소문난다 • ",
+  cardCode: "ID · 2026 · BP-01",
+  tagline: "입소문 나는 영상, 버즈팝이 만듭니다.",
+  strapText: "AI VIDEO • SHORTS • LONG-FORM • 버즈팝 • ",
 
   // software badges: capcut, typecast (ae, pr, ps, ai, davinci 도 쓸 수 있음)
   tools: ["capcut", "typecast"],
   skills: ["AI 영상", "쇼핑 쇼츠", "영화·드라마 숏폼", "롱폼 제작", "자막 · 편집"],
 
-  aboutTitle: "소문나는 영상을 만듭니다.",
-  about: "소문난다는 AI 영상, 쇼핑 쇼츠, 영화·드라마 숏폼과 롱폼을 만드는 영상 제작자입니다. 기획부터 편집까지 한 번에, 보는 사람이 끝까지 보게 되는 영상을 목표로 합니다.",
+  aboutTitle: "입소문 나는 영상을 만듭니다.",
+  about: "버즈팝은 AI 영상, 쇼핑 쇼츠, 영화·드라마 숏폼과 롱폼을 만드는 영상 제작자입니다. 기획부터 편집까지 한 번에, 보는 사람이 끝까지 보게 되는 영상을 목표로 합니다.",
   strengths: ["AI 영상", "숏폼 · 롱폼", "쇼핑 쇼츠"],
 
   photos: {
@@ -39,11 +39,12 @@ const CONTENT = {
     { title: "마무리 · 납품", text: "색과 소리를 다듬고 플랫폼에 맞게 내보냅니다." },
   ],
 
-  contactLine: "작업 문의는 카카오톡 오픈채팅으로 편하게 남겨 주세요.",
+  contactLine: "작업 문의는 카카오톡으로 편하게 남겨 주세요.",
   email: "jellysoft00@gmail.com",
-  form: "https://forms.gle/JuBP3RWA7Zo4UAQg7",   // 문의 폼 (구글 폼)
+  form: "https://forms.gle/JuBP3RWA7Zo4UAQg7",   // 문의 폼 (구글 폼) — 아래 inquiryUrl 이 비어 있을 때 쓰는 길
+  inquiryUrl: "",   // 앱스스크립트 웹앱 주소(…/exec). 넣으면 사이트 안 문의 창이 켜지고 이름·연락처·내용·첨부가 구글 드라이브로 들어온다
   kakao: "https://open.kakao.com/o/slyiYXrh",
-  kakaoDisplay: "카카오톡 오픈채팅",
+  kakaoDisplay: "카카오톡",
   phone: "050405513687",        // 안심번호 · 숫자만 (+82 를 붙이면 전화가 안 걸려서 국내 번호 그대로)
   phoneDisplay: "0504-0551-3687",
   telegram: "https://t.me/goldie3640",
@@ -55,36 +56,39 @@ const CONTENT = {
 };
 
 /* ---------- 다국어 (KO · EN · JA) ----------
-   언어는 브라우저 언어를 따라가고(한국어·일본어, 그 외 영어), 오른쪽 위 KO / EN / JA 버튼으로 바꿀 수 있다.
+   처음 열면 한국어로 열리고, 오른쪽 위 KO / EN / JA 버튼으로 바꿀 수 있다.
    고른 언어는 브라우저에 기억한다. 주소 뒤에 ?lang=ja 처럼 붙여도 된다.
    연락처 · 드라이브 링크 · 이미지는 세 언어가 같다. 문구만 아래에서 고친다. */
 const LANG_PACKS = {
   ko: {
     ui: {
-      title: "소문난다 · AI 영상 & 숏폼·롱폼 제작 포트폴리오",
-      desc: "소문난다는 AI 영상, 쇼핑 쇼츠, 영화·드라마 숏폼과 롱폼을 만드는 영상 제작자입니다. 작업물을 확인하고 카카오톡으로 문의하세요.",
+      title: "버즈팝(BuzzPop) | AI 영상·쇼츠·숏폼·롱폼 제작 포트폴리오",
+      desc: "AI 영상, 쇼핑 쇼츠, 영화·드라마 숏폼, 롱폼 영상 제작 포트폴리오. 기획부터 편집까지 한 번에 — 작업물을 확인하고 카카오톡·문의 폼으로 의뢰하세요.",
       skip: "작업물로 건너뛰기", nav_aria: "메인 메뉴", nav_work: "작업", nav_process: "과정", nav_about: "소개", nav_cta: "문의하기",
       badge: "작업 문의 받는 중", cta1: "작업물 보기", cta2: "문의하기", tools_aria: "사용 프로그램",
       card_aria: "명함 카드. 끌어서 움직일 수 있어요.", hint: "카드를 잡아 보세요 ↑", strip_aria: "분야",
-      work1_label: "01 — 작업물 · AI 영상", work1_h2: "끝까지 보게 만드는 영상.", prev_work: "이전 작업물", next_work: "다음 작업물",
+      work1_label: "01 — 작업물", work1_h2: "끝까지 보게 만드는 영상.", prev_work: "이전 작업물", next_work: "다음 작업물",
       work2_label: "01 — 작업물 · 쇼츠", work2_h2: "스크롤을 멈추게 하는 쇼츠.", prev_short: "이전 쇼츠", next_short: "다음 쇼츠",
       process_label: "02 — 작업 과정", process_h2: "영상이 완성되는 과정.",
       reveal_hint: "사진에 마우스를 올려 보세요 · 폰은 누르고 드래그", about_label: "03 — 소개", strengths_aria: "강점",
-      contact_label: "04 — 문의", contact_title: "같이 소문날 영상, 만들어 볼까요?",
-      banner_alt: "소문난다 · 숏폼 · 롱폼 · 채널 관리 · 광고대행 · 문의 QR",
+      contact_label: "04 — 문의", contact_title: "같이 입소문 날 영상, 만들어 볼까요?",
+      banner_alt: "버즈팝 BuzzPop · 숏폼 · 롱폼 광고 대행 명함",
       footer_credit: "템플릿: brazilsingh (MIT)", venom_title: "함께 해요 버튼",
       drive_go: "작업물 보러 가기", drive_open: (t) => `${t} 열기 (새 창)`,
-      form_btn: "문의 폼 작성하기", k_kakao: "카카오톡", k_telegram: "텔레그램", k_phone: "연락처", k_email: "이메일", copy: "복사", copied: "이메일을 복사했어요",
+      genres_aria: "장르", folder_all: "드라이브 폴더 전체 보기", play: (t) => `${t} 재생`, inq_title: "문의 남기기", inq_sub: "남겨 주시면 확인 후 연락드릴게요.", inq_name: "이름", inq_phone: "연락처", inq_phone_ph: "010-0000-0000", inq_msg: "문의 내용", inq_msg_ph: "어떤 영상을 만들고 싶으신가요? (분야, 길이, 일정 등)", inq_files: "첨부 서류 (선택)", inq_files_hint: "PDF · 문서 · 이미지 · ZIP / 파일당 10MB, 최대 5개(합계 15MB)", inq_consent: "개인정보 수집·이용에 동의합니다. (수집 항목: 이름, 연락처, 문의 내용, 첨부파일 / 이용 목적: 문의 응대 / 응대가 끝나면 파기합니다)", inq_submit: "보내기", inq_sending: "보내는 중…", inq_close: "닫기", inq_ok_title: "문의가 접수되었어요", inq_ok_text: "남겨 주신 연락처로 확인 후 연락드릴게요. 급하시면 카카오톡으로도 남겨 주세요.", inq_done_close: "닫기", inq_kakao: "카카오톡으로도 문의", inq_need: "이름, 연락처, 문의 내용을 입력해 주세요.", inq_phone_bad: "연락처를 다시 확인해 주세요.", inq_file_type: "허용되지 않는 파일 형식이에요: ", inq_file_big: "파일이 너무 커요(파일당 10MB, 합계 15MB): ", inq_file_many: "파일은 최대 5개까지 첨부할 수 있어요.", inq_consent_need: "개인정보 수집·이용에 동의해 주세요.", inq_err_send: "전송하지 못했어요. 잠시 뒤 다시 시도하시거나 카카오톡으로 문의해 주세요.", inq_remove: "삭제", form_btn: "문의 폼 작성하기", k_kakao: "카카오톡", k_telegram: "텔레그램", k_phone: "연락처", k_email: "이메일", copy: "복사", copied: "이메일을 복사했어요",
     },
   },
   en: {
     content: {
       roles: "AI Video · Shopping Shorts · Movie & Drama Short-form · Long-form Production",
       cardRole: "AI Video · Short · Long-form",
-      tagline: "Videos people talk about. Made by 소문난다.",
+      name: "BuzzPop",
+      strapText: "AI VIDEO • SHORTS • LONG-FORM • BUZZPOP • ",
+      cardCode: "ID · 2026 · BP-01",
+      tagline: "Videos built to buzz. Made by BuzzPop.",
       skills: ["AI Video", "Shopping Shorts", "Movie & Drama Shorts", "Long-form", "Subtitles & Editing"],
       aboutTitle: "Videos worth talking about.",
-      about: "소문난다 makes AI video, shopping shorts, and short-form and long-form videos for movies and dramas. From planning to editing in one go, aiming for videos people watch to the end.",
+      about: "BuzzPop makes AI video, shopping shorts, and short-form and long-form videos for movies and dramas. From planning to editing in one go, aiming for videos people watch to the end.",
       strengths: ["AI Video", "Short & Long-form", "Shopping Shorts"],
       longForm: [{ title: "AI Video Work", meta: "Google Drive folder" }],
       shorts: [{ title: "Celebrity Shopping Shorts", meta: "Google Drive folder" }],
@@ -94,35 +98,38 @@ const LANG_PACKS = {
         { title: "Video & sound", text: "AI video, subtitles and sound, matched beat by beat." },
         { title: "Finish & delivery", text: "We polish color and sound, then export for each platform." },
       ],
-      contactLine: "For project inquiries, message me on KakaoTalk open chat.",
-      kakaoDisplay: "KakaoTalk Open Chat", 
+      contactLine: "For project inquiries, message me on KakaoTalk.",
+      kakaoDisplay: "KakaoTalk", 
       collabLabel: "Let’s collab",
     },
     ui: {
-      title: "소문난다 · AI Video & Short/Long-form Production Portfolio",
-      desc: "소문난다 is a video producer making AI video, shopping shorts, and short-form and long-form videos for movies and dramas. See the work and get in touch on KakaoTalk.",
+      title: "BuzzPop | AI Video, Shorts & Long-form Video Production Portfolio",
+      desc: "Portfolio of BuzzPop: AI video, shopping shorts, movie & drama short-form and long-form video production. See the work and request a project via KakaoTalk or the inquiry form.",
       skip: "Skip to work", nav_aria: "Main menu", nav_work: "Work", nav_process: "Process", nav_about: "About", nav_cta: "Contact",
       badge: "Open for projects", cta1: "See my work", cta2: "Contact", tools_aria: "Software I use",
       card_aria: "ID card. You can drag it.", hint: "Grab the card ↑", strip_aria: "Fields",
-      work1_label: "01 — Work · AI video", work1_h2: "Videos people watch to the end.", prev_work: "Previous work", next_work: "Next work",
+      work1_label: "01 — Work", work1_h2: "Videos people watch to the end.", prev_work: "Previous work", next_work: "Next work",
       work2_label: "01 — Work · Shorts", work2_h2: "Shorts that stop the scroll.", prev_short: "Previous shorts", next_short: "Next shorts",
       process_label: "02 — Process", process_h2: "How a video comes together.",
       reveal_hint: "Hover the image · tap and drag on phones", about_label: "03 — About", strengths_aria: "Strengths",
       contact_label: "04 — Contact", contact_title: "Shall we make something worth talking about?",
-      banner_alt: "소문난다 · short-form · long-form · channel management · ad agency · contact QR",
+      banner_alt: "BuzzPop business card · short-form & long-form advertising agency",
       footer_credit: "Template: brazilsingh (MIT)", venom_title: "Collab button",
       drive_go: "View the work", drive_open: (t) => `Open ${t} (new window)`,
-      form_btn: "Send an inquiry", k_kakao: "KakaoTalk", k_telegram: "Telegram", k_phone: "Phone", k_email: "Email", copy: "Copy", copied: "Email copied",
+      genres_aria: "Genres", folder_all: "Open the full Drive folder", play: (t) => `Play ${t}`, inq_title: "Send an inquiry", inq_sub: "Leave your details and I will get back to you.", inq_name: "Name", inq_phone: "Phone", inq_phone_ph: "+82 10-0000-0000", inq_msg: "Message", inq_msg_ph: "What kind of video do you need? (genre, length, schedule…)", inq_files: "Attachments (optional)", inq_files_hint: "PDF · documents · images · ZIP / up to 10MB each, 5 files (15MB total)", inq_consent: "I agree to the collection and use of my personal data (name, phone, message, attachments) to respond to this inquiry. It is deleted once the inquiry is handled.", inq_submit: "Send", inq_sending: "Sending…", inq_close: "Close", inq_ok_title: "Your inquiry was received", inq_ok_text: "I will contact you at the number you left. If it is urgent, message me on KakaoTalk too.", inq_done_close: "Close", inq_kakao: "Also message on KakaoTalk", inq_need: "Please fill in your name, phone and message.", inq_phone_bad: "Please check your phone number.", inq_file_type: "This file type is not allowed: ", inq_file_big: "File too large (10MB each, 15MB total): ", inq_file_many: "You can attach up to 5 files.", inq_consent_need: "Please agree to the use of your personal data.", inq_err_send: "Could not send. Please try again later or message me on KakaoTalk.", inq_remove: "Remove", form_btn: "Send an inquiry", k_kakao: "KakaoTalk", k_telegram: "Telegram", k_phone: "Phone", k_email: "Email", copy: "Copy", copied: "Email copied",
     },
   },
   ja: {
     content: {
       roles: "AI映像 · ショッピングショート · 映画・ドラマ ショート動画制作 · 長尺動画制作",
       cardRole: "AI映像 · ショート · 長尺",
-      tagline: "話題になる映像を、소문난다がつくります。",
+      name: "バズる",
+      strapText: "AI VIDEO • SHORTS • LONG-FORM • バズる • ",
+      cardCode: "ID · 2026 · BZ-01",
+      tagline: "バズる映像を、つくります。",
       skills: ["AI映像", "ショッピングショート", "映画・ドラマ ショート", "長尺動画", "字幕・編集"],
       aboutTitle: "話題になる映像をつくります。",
-      about: "소문난다は、AI映像、ショッピングショート、映画・ドラマのショート動画と長尺動画を制作しています。企画から編集まで一括で、最後まで見たくなる映像を目指します。",
+      about: "「バズる」は、AI映像、ショッピングショート、映画・ドラマのショート動画と長尺動画を制作しています。企画から編集まで一括で、最後まで見たくなる映像を目指します。",
       strengths: ["AI映像", "ショート・長尺", "ショッピングショート"],
       longForm: [{ title: "AI映像の制作物", meta: "Google Drive フォルダ" }],
       shorts: [{ title: "芸能人ショッピングショート", meta: "Google Drive フォルダ" }],
@@ -132,25 +139,25 @@ const LANG_PACKS = {
         { title: "映像・サウンド", text: "AI映像と字幕、音をひと拍子に合わせます。" },
         { title: "仕上げ・納品", text: "色と音を整え、各プラットフォームに合わせて書き出します。" },
       ],
-      contactLine: "お仕事のご相談は、カカオトークのオープンチャットからお気軽にどうぞ。",
-      kakaoDisplay: "カカオトーク オープンチャット",
+      contactLine: "お仕事のご相談は、カカオトークからお気軽にどうぞ。",
+      kakaoDisplay: "カカオトーク",
       collabLabel: "一緒に作ろう",
     },
     ui: {
-      title: "소문난다 · AI映像 & ショート・長尺動画制作ポートフォリオ",
-      desc: "소문난다は、AI映像、ショッピングショート、映画・ドラマのショート動画と長尺動画を制作する映像クリエイターです。作品を見て、カカオトークからご相談ください。",
+      title: "バズる | AI映像・ショート動画・長尺動画制作ポートフォリオ",
+      desc: "AI映像、ショッピングショート、映画・ドラマのショート動画、長尺動画の制作ポートフォリオ。企画から編集まで一括対応。作品をご覧のうえ、カカオトークまたはフォームからご依頼ください。",
       skip: "作品へスキップ", nav_aria: "メインメニュー", nav_work: "制作", nav_process: "流れ", nav_about: "紹介", nav_cta: "お問い合わせ",
       badge: "ご依頼受付中", cta1: "作品を見る", cta2: "お問い合わせ", tools_aria: "使用ソフト",
       card_aria: "IDカード。ドラッグして動かせます。", hint: "カードをつかんでみて ↑", strip_aria: "分野",
-      work1_label: "01 — 制作物 · AI映像", work1_h2: "最後まで見たくなる映像。", prev_work: "前の作品", next_work: "次の作品",
+      work1_label: "01 — 制作物", work1_h2: "最後まで見たくなる映像。", prev_work: "前の作品", next_work: "次の作品",
       work2_label: "01 — 制作物 · ショート", work2_h2: "スクロールを止めるショート。", prev_short: "前のショート", next_short: "次のショート",
       process_label: "02 — 制作の流れ", process_h2: "映像が完成するまで。",
       reveal_hint: "画像にマウスを乗せてみて · スマホは長押しでドラッグ", about_label: "03 — 紹介", strengths_aria: "強み",
       contact_label: "04 — お問い合わせ", contact_title: "話題になる映像、一緒につくりませんか？",
-      banner_alt: "소문난다 · ショート · 長尺 · チャンネル管理 · 広告代行 · お問い合わせQR",
+      banner_alt: "バズる（BuzzPop）· ショート・長尺動画の広告代行 名刺",
       footer_credit: "テンプレート: brazilsingh (MIT)", venom_title: "コラボボタン",
       drive_go: "作品を見る", drive_open: (t) => `${t}を開く（新しいウィンドウ）`,
-      form_btn: "お問い合わせフォーム", k_kakao: "カカオトーク", k_telegram: "テレグラム", k_phone: "電話", k_email: "メール", copy: "コピー", copied: "メールアドレスをコピーしました",
+      genres_aria: "ジャンル", folder_all: "Googleドライブのフォルダを開く", play: (t) => `${t}を再生`, inq_title: "お問い合わせ", inq_sub: "内容を送っていただければ、確認してご連絡します。", inq_name: "お名前", inq_phone: "電話番号", inq_phone_ph: "+82 10-0000-0000", inq_msg: "お問い合わせ内容", inq_msg_ph: "どんな映像をご希望ですか？（ジャンル、長さ、スケジュールなど）", inq_files: "添付資料（任意）", inq_files_hint: "PDF・文書・画像・ZIP / 1ファイル10MBまで、最大5つ（合計15MB）", inq_consent: "お問い合わせ対応のため、個人情報（お名前・電話番号・内容・添付ファイル）の収集・利用に同意します。対応完了後に破棄します。", inq_submit: "送信", inq_sending: "送信中…", inq_close: "閉じる", inq_ok_title: "お問い合わせを受け付けました", inq_ok_text: "ご記入の電話番号に確認のうえご連絡します。お急ぎの場合はカカオトークからもご連絡ください。", inq_done_close: "閉じる", inq_kakao: "カカオトークでも連絡", inq_need: "お名前・電話番号・内容を入力してください。", inq_phone_bad: "電話番号をご確認ください。", inq_file_type: "使用できないファイル形式です: ", inq_file_big: "ファイルが大きすぎます（1つ10MB、合計15MB）: ", inq_file_many: "添付できるのは最大5つまでです。", inq_consent_need: "個人情報の取り扱いに同意してください。", inq_err_send: "送信できませんでした。しばらくしてからもう一度お試しいただくか、カカオトークからご連絡ください。", inq_remove: "削除", form_btn: "お問い合わせフォーム", k_kakao: "カカオトーク", k_telegram: "テレグラム", k_phone: "電話", k_email: "メール", copy: "コピー", copied: "メールアドレスをコピーしました",
     },
   },
 };
@@ -160,8 +167,7 @@ const pickLang = () => {
   if (SUPPORTED.includes(q)) { try { localStorage.setItem("lang", q); } catch {} return q; }
   let s = null; try { s = localStorage.getItem("lang"); } catch {}
   if (SUPPORTED.includes(s)) return s;
-  const n = (navigator.language || "ko").slice(0, 2).toLowerCase();
-  return SUPPORTED.includes(n) ? n : "en";
+  return "ko";   // 처음 열면 한국어 (브라우저 언어는 따르지 않는다 · EN / JA 는 오른쪽 위 버튼으로)
 };
 const LANG = pickLang();
 const UI = LANG_PACKS[LANG].ui;
@@ -194,6 +200,7 @@ document.title = UI.title;
   .forEach(([q, v]) => { const m = document.querySelector(q); if (m) m.setAttribute("content", v); });
 document.querySelectorAll("[data-t]").forEach((n) => { const v = UI[n.dataset.t]; if (typeof v === "string") n.textContent = v; });
 document.querySelectorAll("[data-t-aria]").forEach((n) => { const v = UI[n.dataset.tAria]; if (v) n.setAttribute("aria-label", v); });
+document.querySelectorAll("[data-t-ph]").forEach((n) => { const v = UI[n.dataset.tPh]; if (v) n.setAttribute("placeholder", v); });
 document.querySelectorAll("[data-t-alt]").forEach((n) => { const v = UI[n.dataset.tAlt]; if (v) n.setAttribute("alt", v); });
 document.querySelectorAll("[data-t-title]").forEach((n) => { const v = UI[n.dataset.tTitle]; if (v) n.setAttribute("title", v); });
 document.querySelectorAll(".lang button").forEach((b) => {
@@ -284,8 +291,44 @@ function buildRail(list, railEl, isShort) {
     railEl.append(fig);
   });
 }
-buildRail(CONTENT.longForm, $("#rail-long"), false);
-buildRail(CONTENT.shorts, $("#rail-short"), true);
+/* ---------- 작업물 갤러리: 장르 탭 + 구글 드라이브 영상 (works.js) ---------- */
+{
+  const rail = $("#rail-long"), tabs = $("#genres");
+  const thumb = (id, w) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
+  const show = (g) => {
+    const vert = g.ratio === "v";
+    rail.innerHTML = "";
+    rail.className = `rail ${vert ? "rail--short" : "rail--long"}`;
+    rail.scrollLeft = 0;
+    g.items.forEach((v) => {
+      const title = v.t[LANG] || v.t.ko;
+      const fig = el("figure", "vid");
+      const media = el("button", "vid__media");
+      media.type = "button"; media.dataset.cursor = "";
+      media.setAttribute("aria-label", UI.play(title));
+      media.innerHTML = `<img alt="" loading="lazy" decoding="async" width="${vert ? 360 : 640}" height="${vert ? 640 : 360}" src="${thumb(v.id, vert ? 480 : 640)}"><span class="vid__play">${ICON.play}</span>`;
+      media.addEventListener("click", () => {
+        const f = document.createElement("iframe");
+        f.src = `https://drive.google.com/file/d/${v.id}/preview`;
+        f.title = title; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true;
+        const box = el("div", "vid__media"); box.append(f); media.replaceWith(box);
+      }, { once: true });
+      fig.append(media);
+      fig.append(el("figcaption", null, esc(title)));
+      rail.append(fig);
+    });
+    tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.g === g.id)));
+    rail.dispatchEvent(new Event("scroll"));
+  };
+  WORKS.genres.forEach((g) => {
+    const b = el("button", null, `${esc(g.name[LANG] || g.name.ko)}<span>${g.items.length}</span>`);
+    b.type = "button"; b.dataset.g = g.id; b.dataset.cursor = "";
+    b.addEventListener("click", () => show(g));
+    tabs.append(b);
+  });
+  $("#folderAll").href = WORKS.folders.ai;
+  show(WORKS.genres[0]);
+}
 document.querySelectorAll(".arrow").forEach((b) => {
   const rail = $(`#rail-${b.dataset.rail}`);
   const update = () => {
@@ -299,17 +342,7 @@ document.querySelectorAll(".arrow").forEach((b) => {
   update();
 });
 
-/* 태극기 아이콘 (이모지 국기는 윈도우에서 글자 KR 로 보여서 직접 그린다) */
-const FLAG_KR = (() => {
-  const bar = (y, broken, hue) => broken
-    ? `<rect x="-2.8" y="${y}" width="2.4" height="1.2" fill="${hue}"/><rect x=".4" y="${y}" width="2.4" height="1.2" fill="${hue}"/>`
-    : `<rect x="-2.8" y="${y}" width="5.6" height="1.2" fill="${hue}"/>`;
-  const tri = (cx, cy, rot, pat) => `<g transform="translate(${cx} ${cy}) rotate(${rot})">${pat.map((b, i) => bar(-2.5 + i * 1.95, b, "#111")).join("")}</g>`;
-  return `<svg class="crow__ico flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="2" fill="#fff"/>`
-    + `<g transform="translate(15 10) rotate(-34)"><circle r="4.8" fill="#0047a0"/><path d="M-4.8 0A4.8 4.8 0 0 1 4.8 0A2.4 2.4 0 0 1 0 0A2.4 2.4 0 0 0 -4.8 0Z" fill="#cd2e3a"/></g>`
-    + tri(5.6, 4.1, -56.3, [false, false, false]) + tri(24.4, 15.9, -56.3, [true, true, true])
-    + tri(24.4, 4.1, 56.3, [true, false, true]) + tri(5.6, 15.9, 56.3, [false, true, false]) + `</svg>`;
-})();
+const FLAG_KR = `<img class="crow__ico flag" src="assets/flag-kr.svg" alt="" width="45" height="30">`;   // 태극기
 
 /* ---------- Contact ---------- */
 {
@@ -320,13 +353,74 @@ const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList
 {
   const rows = $("#contactRows");
   const row = (k, html) => rows.append(el("div", "crow", `<span class="crow__k">${k}</span>${html}`));
-  if (CONTENT.kakao) row(UI.k_kakao, `<a class="crow__v" href="${esc(CONTENT.kakao)}" target="_blank" rel="noopener"><img class="crow__ico" src="assets/katalk-sm.webp" alt="" width="30" height="30">${esc(CONTENT.kakaoDisplay || "오픈채팅")}</a>`);
+  if (CONTENT.kakao) row(UI.k_kakao, `<a class="crow__v" href="${esc(CONTENT.kakao)}" target="_blank" rel="noopener"><img class="crow__ico" src="assets/katalk-sm.webp" alt="" width="30" height="30">${esc(CONTENT.kakaoDisplay || "KakaoTalk")}</a>`);
   if (CONTENT.telegram) row(UI.k_telegram, `<a class="crow__v" href="${esc(CONTENT.telegram)}" target="_blank" rel="noopener"><svg class="crow__ico" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#2aabee"/><path d="M6.5 14.6l15.6-6.1c.7-.3 1.4.2 1.2 1.3l-2.6 12.4c-.2.9-.7 1.1-1.5.7l-4-2.9-1.9 1.9c-.2.2-.4.4-.8.4l.3-4.1 7.4-6.7c.3-.3-.1-.5-.5-.2l-9.2 5.8-4-1.2c-.9-.3-.9-.9.2-1.3z" fill="#fff"/></svg>${esc(CONTENT.telegramDisplay || "Telegram")}</a>`);
   if (CONTENT.phone) row(UI.k_phone, `<a class="crow__v" href="tel:${esc(CONTENT.phone)}">${FLAG_KR}${esc(CONTENT.phoneDisplay || CONTENT.phone)}</a>`);
   if (CONTENT.email) {
     row(UI.k_email, `<a class="crow__v" href="mailto:${esc(CONTENT.email)}">${esc(CONTENT.email)}</a><button class="copy" type="button" data-cursor>${ICON.copy}${esc(UI.copy)}</button>`);
     rows.lastChild.querySelector(".copy").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(CONTENT.email); toast(UI.copied); } catch { toast(CONTENT.email); }
+    });
+  }
+}
+
+
+/* ---------- 문의 창: 이름 · 연락처 · 내용 · 첨부 → 구글 드라이브(앱스스크립트) ---------- */
+{
+  const dlg = $("#inqDialog"), form = $("#inqForm"), btn = $("#formBtn");
+  if (CONTENT.inquiryUrl && dlg && dlg.showModal) {
+    const MAX_FILES = 5, MAX_EACH = 10 * 1024 * 1024, MAX_TOTAL = 15 * 1024 * 1024;
+    const OK_EXT = ["pdf", "doc", "docx", "hwp", "hwpx", "xls", "xlsx", "ppt", "pptx", "txt", "png", "jpg", "jpeg", "zip"];
+    const fileInput = $("#inqFiles"), list = $("#inqList"), err = $("#inqErr"), submit = $("#inqSubmit"), done = $("#inqDone");
+    let files = [];
+    const say = (m) => { err.textContent = m; err.hidden = !m; };
+    const ext = (n) => (n.split(".").pop() || "").toLowerCase();
+    const mb = (n) => (n / 1048576).toFixed(1) + "MB";
+    const renderList = () => {
+      list.innerHTML = "";
+      files.forEach((f, i) => {
+        const li = el("li", null, `<span>${esc(f.name)} <small>${mb(f.size)}</small></span>`);
+        const x = el("button", null, esc(UI.inq_remove)); x.type = "button";
+        x.addEventListener("click", () => { files.splice(i, 1); renderList(); });
+        li.append(x); list.append(li);
+      });
+    };
+    fileInput.addEventListener("change", () => {
+      say("");
+      for (const f of fileInput.files) {
+        if (!OK_EXT.includes(ext(f.name))) { say(UI.inq_file_type + f.name); continue; }
+        if (f.size > MAX_EACH) { say(UI.inq_file_big + f.name); continue; }
+        if (files.length >= MAX_FILES) { say(UI.inq_file_many); break; }
+        if (files.reduce((a, b) => a + b.size, 0) + f.size > MAX_TOTAL) { say(UI.inq_file_big + f.name); continue; }
+        files.push(f);
+      }
+      fileInput.value = ""; renderList();
+    });
+    const toB64 = (f) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1] || ""); r.onerror = no; r.readAsDataURL(f); });
+    const reset = () => { form.reset(); files = []; renderList(); say(""); form.hidden = false; done.hidden = true; };
+    const openDlg = (e) => { e.preventDefault(); reset(); dlg.showModal(); form.elements.name.focus(); };
+    btn.removeAttribute("target"); btn.href = "#inquiry"; btn.addEventListener("click", openDlg);
+    $("#inqClose").addEventListener("click", () => dlg.close());
+    $("#inqDoneClose").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    $("#inqKakao").href = CONTENT.kakao || "#";
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault(); say("");
+      const name = form.elements.name.value.trim(), phone = form.elements.phone.value.trim(), message = form.elements.message.value.trim();
+      if (!name || !phone || !message) return say(UI.inq_need);
+      if (phone.replace(/\D/g, "").length < 8) return say(UI.inq_phone_bad);
+      if (!form.elements.consent.checked) return say(UI.inq_consent_need);
+      const label = submit.firstElementChild; const keep = label.textContent;
+      submit.disabled = true; label.textContent = UI.inq_sending;
+      try {
+        const payload = { name, phone, message, lang: LANG, page: location.href.split("?")[0], hp: form.elements.website.value,
+          files: await Promise.all(files.map(async (f) => ({ name: f.name, type: f.type, data: await toB64(f) }))) };
+        const res = await fetch(CONTENT.inquiryUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+        const out = await res.json();
+        if (!out.ok) throw new Error(out.error || "fail");
+        form.hidden = true; done.hidden = false;
+      } catch (_) { say(UI.inq_err_send); }
+      finally { submit.disabled = false; label.textContent = keep; }
     });
   }
 }
@@ -407,7 +501,7 @@ processUpdate();
   $("#cardName").textContent = CONTENT.name;
   $("#cardRole").textContent = CONTENT.cardRole;
   $("#cardCode").textContent = CONTENT.cardCode;
-  $("#cardPhoto").src = CONTENT.photos.card;
+  $("#cardPhoto").src = CONTENT.photos.card; $("#cardPhoto").alt = CONTENT.name;
   $("#strapText").textContent = CONTENT.strapText.repeat(8);
 
   const SEGMENTS = 12, GRAVITY = 0.55, DAMPING = 0.982, MAX_SPEED = 16, CLIP_GAP = 16;
