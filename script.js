@@ -43,10 +43,13 @@ const CONTENT = {
   email: "jellysoft00@gmail.com",
   kakao: "https://open.kakao.com/o/slyiYXrh",
   kakaoDisplay: "카카오톡 오픈채팅",
-  phone: "050405513687",        // 안심번호 · 숫자만
-  phoneDisplay: "0504-0551-3687",
+  phone: "+8250405513687",       // 안심번호 0504-0551-3687 · 국제 형식(+82, 앞 0 뺌)
+  phoneDisplay: "+82 504-0551-3687",
+  telegram: "https://t.me/goldie3640",
+  telegramDisplay: "@goldie3640",
 
   collabLabel: "함께 해요",
+  gooButton: false,         // true = 3D 액체 버튼(원본 효과) · false = 깔끔한 파랑 알약 버튼
   collabLink: "#contact",   // on the contact section, a click opens the Kakao chat instead
 };
 
@@ -68,9 +71,9 @@ const LANG_PACKS = {
       reveal_hint: "사진에 마우스를 올려 보세요 · 폰은 누르고 드래그", about_label: "03 — 소개", strengths_aria: "강점",
       contact_label: "04 — 문의", contact_title: "같이 소문날 영상, 만들어 볼까요?",
       banner_alt: "소문난다 · 숏폼 · 롱폼 · 채널 관리 · 광고대행 · 문의 QR",
-      footer_credit: "3D 버튼: Venom Button by exteestudio (MIT) · 템플릿: brazilsingh (MIT)", venom_title: "함께 해요 버튼",
+      footer_credit: "템플릿: brazilsingh (MIT)", venom_title: "함께 해요 버튼",
       drive_go: "작업물 보러 가기", drive_open: (t) => `${t} 열기 (새 창)`,
-      k_kakao: "카카오톡", k_phone: "연락처", k_email: "이메일", copy: "복사", copied: "이메일을 복사했어요",
+      k_kakao: "카카오톡", k_telegram: "텔레그램", k_phone: "연락처", k_email: "이메일", copy: "복사", copied: "이메일을 복사했어요",
     },
   },
   en: {
@@ -106,9 +109,9 @@ const LANG_PACKS = {
       reveal_hint: "Hover the image · tap and drag on phones", about_label: "03 — About", strengths_aria: "Strengths",
       contact_label: "04 — Contact", contact_title: "Shall we make something worth talking about?",
       banner_alt: "소문난다 · short-form · long-form · channel management · ad agency · contact QR",
-      footer_credit: "3D button: Venom Button by exteestudio (MIT) · Template: brazilsingh (MIT)", venom_title: "Collab button",
+      footer_credit: "Template: brazilsingh (MIT)", venom_title: "Collab button",
       drive_go: "View the work", drive_open: (t) => `Open ${t} (new window)`,
-      k_kakao: "KakaoTalk", k_phone: "Phone", k_email: "Email", copy: "Copy", copied: "Email copied",
+      k_kakao: "KakaoTalk", k_telegram: "Telegram", k_phone: "Phone", k_email: "Email", copy: "Copy", copied: "Email copied",
     },
   },
   ja: {
@@ -144,9 +147,9 @@ const LANG_PACKS = {
       reveal_hint: "画像にマウスを乗せてみて · スマホは長押しでドラッグ", about_label: "03 — 紹介", strengths_aria: "強み",
       contact_label: "04 — お問い合わせ", contact_title: "話題になる映像、一緒につくりませんか？",
       banner_alt: "소문난다 · ショート · 長尺 · チャンネル管理 · 広告代行 · お問い合わせQR",
-      footer_credit: "3Dボタン: Venom Button by exteestudio (MIT) · テンプレート: brazilsingh (MIT)", venom_title: "コラボボタン",
+      footer_credit: "テンプレート: brazilsingh (MIT)", venom_title: "コラボボタン",
       drive_go: "作品を見る", drive_open: (t) => `${t}を開く（新しいウィンドウ）`,
-      k_kakao: "カカオトーク", k_phone: "電話", k_email: "メール", copy: "コピー", copied: "メールアドレスをコピーしました",
+      k_kakao: "カカオトーク", k_telegram: "テレグラム", k_phone: "電話", k_email: "メール", copy: "コピー", copied: "メールアドレスをコピーしました",
     },
   },
 };
@@ -301,6 +304,7 @@ const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList
   const rows = $("#contactRows");
   const row = (k, html) => rows.append(el("div", "crow", `<span class="crow__k">${k}</span>${html}`));
   if (CONTENT.kakao) row(UI.k_kakao, `<a class="crow__v" href="${esc(CONTENT.kakao)}" target="_blank" rel="noopener"><img class="crow__ico" src="assets/katalk-sm.webp" alt="" width="30" height="30">${esc(CONTENT.kakaoDisplay || "오픈채팅")}</a>`);
+  if (CONTENT.telegram) row(UI.k_telegram, `<a class="crow__v" href="${esc(CONTENT.telegram)}" target="_blank" rel="noopener"><svg class="crow__ico" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#2aabee"/><path d="M6.5 14.6l15.6-6.1c.7-.3 1.4.2 1.2 1.3l-2.6 12.4c-.2.9-.7 1.1-1.5.7l-4-2.9-1.9 1.9c-.2.2-.4.4-.8.4l.3-4.1 7.4-6.7c.3-.3-.1-.5-.5-.2l-9.2 5.8-4-1.2c-.9-.3-.9-.9.2-1.3z" fill="#fff"/></svg>${esc(CONTENT.telegramDisplay || "Telegram")}</a>`);
   if (CONTENT.phone) row(UI.k_phone, `<a class="crow__v" href="tel:${esc(CONTENT.phone)}">${esc(CONTENT.phoneDisplay || CONTENT.phone)}</a>`);
   if (CONTENT.email) {
     row(UI.k_email, `<a class="crow__v" href="mailto:${esc(CONTENT.email)}">${esc(CONTENT.email)}</a><button class="copy" type="button" data-cursor>${ICON.copy}${esc(UI.copy)}</button>`);
@@ -544,6 +548,8 @@ processUpdate();
   const frame = $("#venomFrame"), hit = $("#venomHit");
   hit.textContent = CONTENT.collabLabel; hit.href = CONTENT.collabLink;
   if (/^https?:/.test(CONTENT.collabLink)) { hit.target = "_blank"; hit.rel = "noopener"; }
+  // 문의 섹션이 화면에 보이면 버튼을 숨긴다 (내용을 가리지 않게)
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => es.forEach((e) => hit.classList.toggle("hide", e.isIntersecting)), { threshold: 0.12 }).observe($("#contact"));
   // click: go to contact; if you're already there, open the Kakao chat
   hit.addEventListener("click", (e) => {
     const c = $("#contact").getBoundingClientRect();
@@ -603,7 +609,7 @@ processUpdate();
     if (d.venom === "engaged") document.documentElement.classList.toggle("venom-engaged", !!d.on);
   });
   // pause the goo when the tab is hidden (unload it), bring it back when visible
-  if (finePointer && !reduceMotion && !slow) {
+  if (CONTENT.gooButton && finePointer && !reduceMotion && !slow) {
     const go = () => { if (frame.isConnected && !frame.src) frame.src = `collab/venom.html?label=${encodeURIComponent(CONTENT.collabLabel)}`; };
     if (FORCE_GOO) onLoaded(() => setTimeout(go, 600));
     else setTimeout(() => ("requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 3000 }) : go()), 3500);

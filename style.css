@@ -433,3 +433,10 @@ html.has-cursor .cursor { display: block; }
 .lang button[aria-pressed="true"] { background: var(--accent-strong); color: #fff; }
 @media (max-width: 700px) { .lang button { padding: 6px 7px; } .lang { margin: 0 4px 0 0; } }
 html[lang="ko"] body, html[lang="en"] body { word-break: keep-all; }
+
+/* ===== 깔끔한 문의 버튼 (3D 버튼 대신) ===== */
+.venom-hit { left: auto; right: 22px; bottom: 22px; transform: none; height: 50px; padding: 0 24px; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: #fff;
+  background: var(--accent-strong); box-shadow: 0 12px 28px -10px rgba(31,91,255,.75), inset 0 0 0 1px rgba(255,255,255,.18); }
+.venom-hit:hover { transform: translateY(-3px); background: var(--accent); }
+.venom-hit.hide { opacity: 0; pointer-events: none; transform: translateY(14px); }
+@media (max-width: 700px) { .venom-hit { right: 14px; bottom: 14px; height: 46px; padding: 0 20px; font-size: 15px; } }
