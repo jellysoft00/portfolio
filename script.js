@@ -11,7 +11,7 @@ const CONTENT = {
   strapText: "AI VIDEO • SHORTS • LONG-FORM • BUZZPOP • ",
 
   // software badges: capcut, typecast (ae, pr, ps, ai, davinci 도 쓸 수 있음)
-  tools: ["capcut", "typecast"],
+  tools: ["pr", "ps", "capcut", "typecast"],
   skills: ["AI 영상", "쇼핑 쇼츠", "영화·드라마 숏폼", "롱폼 제작", "자막 · 편집"],
 
   aboutTitle: "입소문 나는 영상을 만듭니다.",
@@ -42,7 +42,7 @@ const CONTENT = {
   contactLine: "작업 문의는 카카오톡으로 편하게 남겨 주세요.",
   email: "jellysoft00@gmail.com",
   form: "https://forms.gle/JuBP3RWA7Zo4UAQg7",   // 문의 폼 (구글 폼) — 아래 inquiryUrl 이 비어 있을 때 쓰는 길
-  inquiryUrl: "",   // 앱스스크립트 웹앱 주소(…/exec). 넣으면 사이트 안 문의 창이 켜지고 이름·연락처·내용·첨부가 구글 드라이브로 들어온다
+  inquiryUrl: "https://script.google.com/macros/s/AKfycbyT1oI3vy9CfIY7hwNhdX03F6pstm_-yPln_bdLaOliFSi_gkopGQ7cS8vGUPJSiO4k/exec",   // 앱스스크립트 웹앱 주소(…/exec). 넣으면 사이트 안 문의 창이 켜지고 이름·연락처·내용·첨부가 구글 드라이브로 들어온다
   kakao: "https://open.kakao.com/o/slyiYXrh",
   kakaoDisplay: "카카오톡",
   phone: "050405513687",        // 안심번호 · 숫자만 (+82 를 붙이면 전화가 안 걸려서 국내 번호 그대로)
@@ -75,7 +75,7 @@ const LANG_PACKS = {
       banner_alt: "BuzzPop · 숏폼 · 롱폼 광고 대행 명함",
       footer_credit: "템플릿: brazilsingh (MIT)", venom_title: "함께 해요 버튼",
       drive_go: "작업물 보러 가기", drive_open: (t) => `${t} 열기 (새 창)`,
-      genres_aria: "장르", folder_all: "드라이브 폴더 전체 보기", play: (t) => `${t} 재생`, inq_title: "문의 남기기", inq_sub: "남겨 주시면 확인 후 연락드릴게요.", inq_name: "이름", inq_phone: "연락처", inq_phone_ph: "010-0000-0000", inq_msg: "문의 내용", inq_msg_ph: "어떤 영상을 만들고 싶으신가요? (분야, 길이, 일정 등)", inq_files: "첨부 서류 (선택)", inq_files_hint: "PDF · 문서 · 이미지 · ZIP / 파일당 10MB, 최대 5개(합계 15MB)", inq_consent: "개인정보 수집·이용에 동의합니다. (수집 항목: 이름, 연락처, 문의 내용, 첨부파일 / 이용 목적: 문의 응대 / 응대가 끝나면 파기합니다)", inq_submit: "보내기", inq_sending: "보내는 중…", inq_close: "닫기", inq_ok_title: "문의가 접수되었어요", inq_ok_text: "남겨 주신 연락처로 확인 후 연락드릴게요. 급하시면 카카오톡으로도 남겨 주세요.", inq_done_close: "닫기", inq_kakao: "카카오톡으로도 문의", inq_need: "이름, 연락처, 문의 내용을 입력해 주세요.", inq_phone_bad: "연락처를 다시 확인해 주세요.", inq_file_type: "허용되지 않는 파일 형식이에요: ", inq_file_big: "파일이 너무 커요(파일당 10MB, 합계 15MB): ", inq_file_many: "파일은 최대 5개까지 첨부할 수 있어요.", inq_consent_need: "개인정보 수집·이용에 동의해 주세요.", inq_err_send: "전송하지 못했어요. 잠시 뒤 다시 시도하시거나 카카오톡으로 문의해 주세요.", inq_remove: "삭제", form_btn: "문의 폼 작성하기", k_kakao: "카카오톡", k_telegram: "텔레그램", k_phone: "연락처", k_email: "이메일", copy: "복사", copied: "이메일을 복사했어요",
+      genres_aria: "장르", folder_all: "드라이브 폴더 전체 보기", play: (t) => `${t} 재생`, inq_title: "문의 남기기", inq_sub: "남겨 주시면 확인 후 연락드릴게요.", inq_name: "이름", inq_phone: "연락처", inq_phone_ph: "010-0000-0000", inq_msg: "문의 내용", inq_msg_ph: "어떤 영상을 만들고 싶으신가요? (분야, 길이, 일정 등)", inq_files: "첨부 서류 (선택)", inq_files_hint: "PDF · 문서 · 이미지 · ZIP / 파일당 10MB, 최대 5개(합계 15MB)", inq_consent: "위 내용을 확인했으며 개인정보 수집·이용에 동의합니다.", inq_submit: "보내기", inq_sending: "보내는 중…", inq_close: "닫기", inq_ok_title: "문의가 접수되었어요", inq_ok_text: "남겨 주신 연락처로 확인 후 연락드릴게요. 급하시면 카카오톡으로도 남겨 주세요.", inq_done_close: "닫기", inq_kakao: "카카오톡으로도 문의", inq_need: "이름, 연락처, 문의 내용을 입력해 주세요.", inq_phone_bad: "연락처를 다시 확인해 주세요.", inq_file_type: "허용되지 않는 파일 형식이에요: ", inq_file_big: "파일이 너무 커요(파일당 10MB, 합계 15MB): ", inq_file_many: "파일은 최대 5개까지 첨부할 수 있어요.", inq_consent_need: "개인정보 수집·이용에 동의해 주세요.", inq_err_send: "전송하지 못했어요. 잠시 뒤 다시 시도하시거나 카카오톡으로 문의해 주세요.", inq_remove: "삭제", pv_sum: "개인정보 수집·이용 안내", pv_purpose_k: "수집·이용 목적", pv_purpose: "문의 확인 및 답변, 상담·견적 진행", pv_items_k: "수집 항목", pv_items: "이름, 연락처, 문의 내용, 첨부 파일(선택)", pv_keep_k: "보유·이용 기간", pv_keep: "문의 처리가 끝나면 지체 없이 파기합니다. 다만 법령에 따라 보존해야 하는 경우는 그 기간 동안 보관합니다.", pv_refuse_k: "동의 거부 권리", pv_refuse: "동의를 거부할 수 있습니다. 거부하면 이 문의 창으로는 접수할 수 없으며, 카카오톡·텔레그램·이메일로 문의하실 수 있습니다.", pv_store_k: "보관 장소", pv_store: "운영자의 Google 계정(드라이브·스프레드시트·Gmail). Google 서버는 국외에 있을 수 있습니다.", pv_link: "개인정보 처리방침 보기", pv_link2: "개인정보 처리방침", form_btn: "문의 폼 작성하기", k_kakao: "카카오톡", k_telegram: "텔레그램", k_phone: "연락처", k_email: "이메일", copy: "복사", copied: "이메일을 복사했어요",
     },
   },
   en: {
@@ -116,7 +116,7 @@ const LANG_PACKS = {
       banner_alt: "BuzzPop business card · short-form & long-form advertising agency",
       footer_credit: "Template: brazilsingh (MIT)", venom_title: "Collab button",
       drive_go: "View the work", drive_open: (t) => `Open ${t} (new window)`,
-      genres_aria: "Genres", folder_all: "Open the full Drive folder", play: (t) => `Play ${t}`, inq_title: "Send an inquiry", inq_sub: "Leave your details and I will get back to you.", inq_name: "Name", inq_phone: "Phone", inq_phone_ph: "+82 10-0000-0000", inq_msg: "Message", inq_msg_ph: "What kind of video do you need? (genre, length, schedule…)", inq_files: "Attachments (optional)", inq_files_hint: "PDF · documents · images · ZIP / up to 10MB each, 5 files (15MB total)", inq_consent: "I agree to the collection and use of my personal data (name, phone, message, attachments) to respond to this inquiry. It is deleted once the inquiry is handled.", inq_submit: "Send", inq_sending: "Sending…", inq_close: "Close", inq_ok_title: "Your inquiry was received", inq_ok_text: "I will contact you at the number you left. If it is urgent, message me on KakaoTalk too.", inq_done_close: "Close", inq_kakao: "Also message on KakaoTalk", inq_need: "Please fill in your name, phone and message.", inq_phone_bad: "Please check your phone number.", inq_file_type: "This file type is not allowed: ", inq_file_big: "File too large (10MB each, 15MB total): ", inq_file_many: "You can attach up to 5 files.", inq_consent_need: "Please agree to the use of your personal data.", inq_err_send: "Could not send. Please try again later or message me on KakaoTalk.", inq_remove: "Remove", form_btn: "Send an inquiry", k_kakao: "KakaoTalk", k_telegram: "Telegram", k_phone: "Phone", k_email: "Email", copy: "Copy", copied: "Email copied",
+      genres_aria: "Genres", folder_all: "Open the full Drive folder", play: (t) => `Play ${t}`, inq_title: "Send an inquiry", inq_sub: "Leave your details and I will get back to you.", inq_name: "Name", inq_phone: "Phone", inq_phone_ph: "+82 10-0000-0000", inq_msg: "Message", inq_msg_ph: "What kind of video do you need? (genre, length, schedule…)", inq_files: "Attachments (optional)", inq_files_hint: "PDF · documents · images · ZIP / up to 10MB each, 5 files (15MB total)", inq_consent: "I have read the notice above and agree to the collection and use of my personal data.", inq_submit: "Send", inq_sending: "Sending…", inq_close: "Close", inq_ok_title: "Your inquiry was received", inq_ok_text: "I will contact you at the number you left. If it is urgent, message me on KakaoTalk too.", inq_done_close: "Close", inq_kakao: "Also message on KakaoTalk", inq_need: "Please fill in your name, phone and message.", inq_phone_bad: "Please check your phone number.", inq_file_type: "This file type is not allowed: ", inq_file_big: "File too large (10MB each, 15MB total): ", inq_file_many: "You can attach up to 5 files.", inq_consent_need: "Please agree to the use of your personal data.", inq_err_send: "Could not send. Please try again later or message me on KakaoTalk.", inq_remove: "Remove", pv_sum: "Personal data notice", pv_purpose_k: "Purpose", pv_purpose: "Checking and replying to your inquiry, consultation and quotation", pv_items_k: "Data collected", pv_items: "Name, phone number, message, attachments (optional)", pv_keep_k: "Retention", pv_keep: "Deleted without delay once the inquiry is handled, unless the law requires it to be kept for a set period.", pv_refuse_k: "Right to refuse", pv_refuse: "You may refuse consent. If you do, you cannot submit through this form, but you can still reach me on KakaoTalk, Telegram or email.", pv_store_k: "Where it is stored", pv_store: "The operator's Google account (Drive, Sheets, Gmail). Google servers may be located outside Korea.", pv_link: "Read the privacy policy", pv_link2: "Privacy policy", form_btn: "Send an inquiry", k_kakao: "KakaoTalk", k_telegram: "Telegram", k_phone: "Phone", k_email: "Email", copy: "Copy", copied: "Email copied",
     },
   },
   ja: {
@@ -157,14 +157,15 @@ const LANG_PACKS = {
       banner_alt: "バズる（BuzzPop）· ショート・長尺動画の広告代行 名刺",
       footer_credit: "テンプレート: brazilsingh (MIT)", venom_title: "コラボボタン",
       drive_go: "作品を見る", drive_open: (t) => `${t}を開く（新しいウィンドウ）`,
-      genres_aria: "ジャンル", folder_all: "Googleドライブのフォルダを開く", play: (t) => `${t}を再生`, inq_title: "お問い合わせ", inq_sub: "内容を送っていただければ、確認してご連絡します。", inq_name: "お名前", inq_phone: "電話番号", inq_phone_ph: "+82 10-0000-0000", inq_msg: "お問い合わせ内容", inq_msg_ph: "どんな映像をご希望ですか？（ジャンル、長さ、スケジュールなど）", inq_files: "添付資料（任意）", inq_files_hint: "PDF・文書・画像・ZIP / 1ファイル10MBまで、最大5つ（合計15MB）", inq_consent: "お問い合わせ対応のため、個人情報（お名前・電話番号・内容・添付ファイル）の収集・利用に同意します。対応完了後に破棄します。", inq_submit: "送信", inq_sending: "送信中…", inq_close: "閉じる", inq_ok_title: "お問い合わせを受け付けました", inq_ok_text: "ご記入の電話番号に確認のうえご連絡します。お急ぎの場合はカカオトークからもご連絡ください。", inq_done_close: "閉じる", inq_kakao: "カカオトークでも連絡", inq_need: "お名前・電話番号・内容を入力してください。", inq_phone_bad: "電話番号をご確認ください。", inq_file_type: "使用できないファイル形式です: ", inq_file_big: "ファイルが大きすぎます（1つ10MB、合計15MB）: ", inq_file_many: "添付できるのは最大5つまでです。", inq_consent_need: "個人情報の取り扱いに同意してください。", inq_err_send: "送信できませんでした。しばらくしてからもう一度お試しいただくか、カカオトークからご連絡ください。", inq_remove: "削除", form_btn: "お問い合わせフォーム", k_kakao: "カカオトーク", k_telegram: "テレグラム", k_phone: "電話", k_email: "メール", copy: "コピー", copied: "メールアドレスをコピーしました",
+      genres_aria: "ジャンル", folder_all: "Googleドライブのフォルダを開く", play: (t) => `${t}を再生`, inq_title: "お問い合わせ", inq_sub: "内容を送っていただければ、確認してご連絡します。", inq_name: "お名前", inq_phone: "電話番号", inq_phone_ph: "+82 10-0000-0000", inq_msg: "お問い合わせ内容", inq_msg_ph: "どんな映像をご希望ですか？（ジャンル、長さ、スケジュールなど）", inq_files: "添付資料（任意）", inq_files_hint: "PDF・文書・画像・ZIP / 1ファイル10MBまで、最大5つ（合計15MB）", inq_consent: "上記の内容を確認し、個人情報の収集・利用に同意します。", inq_submit: "送信", inq_sending: "送信中…", inq_close: "閉じる", inq_ok_title: "お問い合わせを受け付けました", inq_ok_text: "ご記入の電話番号に確認のうえご連絡します。お急ぎの場合はカカオトークからもご連絡ください。", inq_done_close: "閉じる", inq_kakao: "カカオトークでも連絡", inq_need: "お名前・電話番号・内容を入力してください。", inq_phone_bad: "電話番号をご確認ください。", inq_file_type: "使用できないファイル形式です: ", inq_file_big: "ファイルが大きすぎます（1つ10MB、合計15MB）: ", inq_file_many: "添付できるのは最大5つまでです。", inq_consent_need: "個人情報の取り扱いに同意してください。", inq_err_send: "送信できませんでした。しばらくしてからもう一度お試しいただくか、カカオトークからご連絡ください。", inq_remove: "削除", pv_sum: "個人情報の取り扱いについて", pv_purpose_k: "利用目的", pv_purpose: "お問い合わせの確認・ご返信、ご相談・お見積もりの対応", pv_items_k: "取得する情報", pv_items: "お名前、電話番号、お問い合わせ内容、添付ファイル（任意）", pv_keep_k: "保有期間", pv_keep: "対応が完了した後、遅滞なく破棄します。ただし、法令により保存が必要な場合はその期間保管します。", pv_refuse_k: "同意を拒否する権利", pv_refuse: "同意を拒否できます。拒否した場合、このフォームからは送信できませんが、カカオトーク・テレグラム・メールでご連絡いただけます。", pv_store_k: "保管場所", pv_store: "運営者のGoogleアカウント（ドライブ・スプレッドシート・Gmail）。Googleのサーバーは韓国国外にある場合があります。", pv_link: "プライバシーポリシーを見る", pv_link2: "プライバシーポリシー", form_btn: "お問い合わせフォーム", k_kakao: "カカオトーク", k_telegram: "テレグラム", k_phone: "電話", k_email: "メール", copy: "コピー", copied: "メールアドレスをコピーしました",
     },
   },
 };
 const SUPPORTED = ["ko", "en", "ja"];
 const pickLang = () => {
   const q = new URLSearchParams(location.search).get("lang");
-  if (SUPPORTED.includes(q)) { try { localStorage.setItem("lang", q); } catch {} return q; }
+  const qq = q === "jp" ? "ja" : q;   // ?lang=jp 도 일본어
+  if (SUPPORTED.includes(qq)) { try { localStorage.setItem("lang", qq); } catch {} return qq; }
   let s = null; try { s = localStorage.getItem("lang"); } catch {}
   if (SUPPORTED.includes(s)) return s;
   return "ko";   // 처음 열면 한국어 (브라우저 언어는 따르지 않는다 · EN / JA 는 오른쪽 위 버튼으로)
@@ -200,6 +201,7 @@ document.title = UI.title;
   .forEach(([q, v]) => { const m = document.querySelector(q); if (m) m.setAttribute("content", v); });
 document.querySelectorAll("[data-t]").forEach((n) => { const v = UI[n.dataset.t]; if (typeof v === "string") n.textContent = v; });
 document.querySelectorAll("[data-t-aria]").forEach((n) => { const v = UI[n.dataset.tAria]; if (v) n.setAttribute("aria-label", v); });
+document.querySelectorAll("a#pvLink, a.footer__pv").forEach((a) => { a.href = "privacy.html?lang=" + LANG; });
 document.querySelectorAll("[data-t-ph]").forEach((n) => { const v = UI[n.dataset.tPh]; if (v) n.setAttribute("placeholder", v); });
 document.querySelectorAll("[data-t-alt]").forEach((n) => { const v = UI[n.dataset.tAlt]; if (v) n.setAttribute("alt", v); });
 document.querySelectorAll("[data-t-title]").forEach((n) => { const v = UI[n.dataset.tTitle]; if (v) n.setAttribute("title", v); });
@@ -224,7 +226,7 @@ const TOOL_LOGOS = {
 CONTENT.tools.forEach((k) => {
   const t = TOOL_LOGOS[k];
   if (!t) return;
-  const li = el("li", "tool", t.svg || `<svg viewBox="0 0 40 40" aria-hidden="true"><rect x=".75" y=".75" width="38.5" height="38.5" rx="9" fill="${t.tile[0]}" stroke="${t.tile[1]}" stroke-width="1.5"/><text x="20" y="26.5" text-anchor="middle" font-family="Geist, system-ui, sans-serif" font-weight="700" font-size="17" fill="${t.tile[1]}">${t.txt}</text></svg>`);
+  const li = el("li", "tool", t.svg || `<span class="tool__tile" style="background:${t.tile[0]};color:${t.tile[1]};border-color:${t.tile[1]}">${t.txt}</span>`);
   li.title = t.name; li.setAttribute("aria-label", t.name);
   $("#tools").append(li);
 });

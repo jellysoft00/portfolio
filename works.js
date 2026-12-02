@@ -33,7 +33,6 @@ const WORKS = {
         { id: "1c0uiVbuChwTfRWNPemM9ABJAbe39NS5S", t: {"ko": "창가 요람으로 다가가는 카메라", "en": "Camera move to the cradle", "ja": "窓辺のゆりかごへ"} },
         { id: "1fY1-2UZhEn06nktC7R3h5c_ao_zo9z9o", t: {"ko": "카페에서 신문을 흔드는 남자", "en": "Man waving a newspaper in a café", "ja": "カフェで新聞を振る男"} },
         { id: "1I_DGAXYsDgaSVp18OUNQNfpoAwEO4o3Y", t: {"ko": "교차하는 기차", "en": "Trains crossing", "ja": "すれ違う列車"} },
-        { id: "1YCL_tlKPn4DcXHrJ2UpxrZqgV6fWQ9r0", t: {"ko": "이사벨이 말하다", "en": "Isabel speaks", "ja": "イサベルが語る"} },
         { id: "1u_GdqEUuj1hvYXlVk1wmKz_BIOb7jdeX", t: {"ko": "세라노의 집결", "en": "Serrano rally", "ja": "セラーノの決起"} },
         { id: "1W9OfB3nlxWWsDmByUVxMPhUS6Ag8S6v4", t: {"ko": "승차권을 든 여인", "en": "Woman holding a ticket", "ja": "切符を持つ女性"} },
         { id: "1jydWa24y8CCSzkDOc1BAAyX2R2rS30O6", t: {"ko": "창가에서 편지를 읽는 여인", "en": "Woman reading a letter", "ja": "窓辺で手紙を読む女性"} },
