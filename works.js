@@ -7,6 +7,16 @@ const WORKS = {
   },
   genres: [
     {
+      id: "issue", ratio: "v",   // v = 세로 9:16 · h = 가로 16:9
+      name: {"ko": "연예인 이슈 쇼츠", "en": "Celebrity Issue Shorts", "ja": "芸能人トピックショート"},
+      items: [
+        { id: "1vt3WzIv8zz2t1tzSWikMpBYuGUijrlMa", t: {"ko": "4년 열애 끝낸 아이유 이종석, 결별 3개월 만에 첫 포토월", "en": "4년 열애 끝낸 아이유 이종석, 결별 3개월 만에 첫 포토월", "ja": "4년 열애 끝낸 아이유 이종석, 결별 3개월 만에 첫 포토월"} },
+        { id: "1TCAIpldfHuAg82xmrcJ4P1D5RAcMcIbw", t: {"ko": "팬한테 저격당한 리센느, 열흘 만에 방탄 지민까지 제쳤다", "en": "팬한테 저격당한 리센느, 열흘 만에 방탄 지민까지 제쳤다", "ja": "팬한테 저격당한 리센느, 열흘 만에 방탄 지민까지 제쳤다"} },
+        { id: "11QgiwrJzQSNqKcq1ENZzuAfwChAm6i2f", t: {"ko": "신인감독 김연경 작전타임에 터진 한마디의 정체", "en": "신인감독 김연경 작전타임에 터진 한마디의 정체", "ja": "신인감독 김연경 작전타임에 터진 한마디의 정체"} },
+        { id: "1NBfGEdrbOxQm-UimAERiSB7Gg7tdfPkh", t: {"ko": "수수료 8억에서 714억으로, 지드래곤 빅뱅 완전체의 숫자", "en": "수수료 8억에서 714억으로, 지드래곤 빅뱅 완전체의 숫자", "ja": "수수료 8억에서 714억으로, 지드래곤 빅뱅 완전체의 숫자"} },
+      ],
+    },
+    {
       id: "shop", ratio: "v",   // v = 세로 9:16 · h = 가로 16:9
       name: {"ko": "쇼핑 쇼츠", "en": "Shopping Shorts", "ja": "ショッピングショート"},
       items: [
@@ -28,16 +38,6 @@ const WORKS = {
         { id: "1W9OfB3nlxWWsDmByUVxMPhUS6Ag8S6v4", t: {"ko": "승차권을 든 여인", "en": "Woman holding a ticket", "ja": "切符を持つ女性"} },
         { id: "1jydWa24y8CCSzkDOc1BAAyX2R2rS30O6", t: {"ko": "창가에서 편지를 읽는 여인", "en": "Woman reading a letter", "ja": "窓辺で手紙を読む女性"} },
         { id: "11n4zqp33p7O6JiM824yCuosivAslvVjQ", t: {"ko": "메이킹 영상", "en": "Making-of", "ja": "メイキング"} },
-      ],
-    },
-    {
-      id: "issue", ratio: "v",   // v = 세로 9:16 · h = 가로 16:9
-      name: {"ko": "연예인 이슈 쇼츠", "en": "Celebrity Issue Shorts", "ja": "芸能人トピックショート"},
-      items: [
-        { id: "1vt3WzIv8zz2t1tzSWikMpBYuGUijrlMa", t: {"ko": "4년 열애 끝낸 아이유 이종석, 결별 3개월 만에 첫 포토월", "en": "4년 열애 끝낸 아이유 이종석, 결별 3개월 만에 첫 포토월", "ja": "4년 열애 끝낸 아이유 이종석, 결별 3개월 만에 첫 포토월"} },
-        { id: "1TCAIpldfHuAg82xmrcJ4P1D5RAcMcIbw", t: {"ko": "팬한테 저격당한 리센느, 열흘 만에 방탄 지민까지 제쳤다", "en": "팬한테 저격당한 리센느, 열흘 만에 방탄 지민까지 제쳤다", "ja": "팬한테 저격당한 리센느, 열흘 만에 방탄 지민까지 제쳤다"} },
-        { id: "11QgiwrJzQSNqKcq1ENZzuAfwChAm6i2f", t: {"ko": "신인감독 김연경 작전타임에 터진 한마디의 정체", "en": "신인감독 김연경 작전타임에 터진 한마디의 정체", "ja": "신인감독 김연경 작전타임에 터진 한마디의 정체"} },
-        { id: "1NBfGEdrbOxQm-UimAERiSB7Gg7tdfPkh", t: {"ko": "수수료 8억에서 714억으로, 지드래곤 빅뱅 완전체의 숫자", "en": "수수료 8억에서 714억으로, 지드래곤 빅뱅 완전체의 숫자", "ja": "수수료 8억에서 714억으로, 지드래곤 빅뱅 완전체의 숫자"} },
       ],
     },
     {

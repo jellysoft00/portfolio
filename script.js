@@ -3,19 +3,19 @@
    Empty values ("") are hidden or shown as a placeholder until you fill them.
    ===================================================================== */
 const CONTENT = {
-  name: "버즈팝",
+  name: "BuzzPop",
   roles: "AI 영상 · 쇼핑 쇼츠 · 영화 드라마 숏폼 제작 · 롱폼 제작",
   cardRole: "AI 영상 · 숏폼 · 롱폼",                      // short job title on the ID card
   cardCode: "ID · 2026 · BP-01",
-  tagline: "입소문 나는 영상, 버즈팝이 만듭니다.",
-  strapText: "AI VIDEO • SHORTS • LONG-FORM • 버즈팝 • ",
+  tagline: "입소문 나는 영상, BuzzPop이 만듭니다.",
+  strapText: "AI VIDEO • SHORTS • LONG-FORM • BUZZPOP • ",
 
   // software badges: capcut, typecast (ae, pr, ps, ai, davinci 도 쓸 수 있음)
   tools: ["capcut", "typecast"],
   skills: ["AI 영상", "쇼핑 쇼츠", "영화·드라마 숏폼", "롱폼 제작", "자막 · 편집"],
 
   aboutTitle: "입소문 나는 영상을 만듭니다.",
-  about: "버즈팝은 AI 영상, 쇼핑 쇼츠, 영화·드라마 숏폼과 롱폼을 만드는 영상 제작자입니다. 기획부터 편집까지 한 번에, 보는 사람이 끝까지 보게 되는 영상을 목표로 합니다.",
+  about: "BuzzPop은 AI 영상, 쇼핑 쇼츠, 영화·드라마 숏폼과 롱폼을 만드는 영상 제작자입니다. 기획부터 편집까지 한 번에, 보는 사람이 끝까지 보게 되는 영상을 목표로 합니다.",
   strengths: ["AI 영상", "숏폼 · 롱폼", "쇼핑 쇼츠"],
 
   photos: {
@@ -62,7 +62,7 @@ const CONTENT = {
 const LANG_PACKS = {
   ko: {
     ui: {
-      title: "버즈팝(BuzzPop) | AI 영상·쇼츠·숏폼·롱폼 제작 포트폴리오",
+      title: "BuzzPop | AI 영상·쇼츠·숏폼·롱폼 제작 포트폴리오",
       desc: "AI 영상, 쇼핑 쇼츠, 영화·드라마 숏폼, 롱폼 영상 제작 포트폴리오. 기획부터 편집까지 한 번에 — 작업물을 확인하고 카카오톡·문의 폼으로 의뢰하세요.",
       skip: "작업물로 건너뛰기", nav_aria: "메인 메뉴", nav_work: "작업", nav_process: "과정", nav_about: "소개", nav_cta: "문의하기",
       badge: "작업 문의 받는 중", cta1: "작업물 보기", cta2: "문의하기", tools_aria: "사용 프로그램",
@@ -72,7 +72,7 @@ const LANG_PACKS = {
       process_label: "02 — 작업 과정", process_h2: "영상이 완성되는 과정.",
       reveal_hint: "사진에 마우스를 올려 보세요 · 폰은 누르고 드래그", about_label: "03 — 소개", strengths_aria: "강점",
       contact_label: "04 — 문의", contact_title: "같이 입소문 날 영상, 만들어 볼까요?",
-      banner_alt: "버즈팝 BuzzPop · 숏폼 · 롱폼 광고 대행 명함",
+      banner_alt: "BuzzPop · 숏폼 · 롱폼 광고 대행 명함",
       footer_credit: "템플릿: brazilsingh (MIT)", venom_title: "함께 해요 버튼",
       drive_go: "작업물 보러 가기", drive_open: (t) => `${t} 열기 (새 창)`,
       genres_aria: "장르", folder_all: "드라이브 폴더 전체 보기", play: (t) => `${t} 재생`, inq_title: "문의 남기기", inq_sub: "남겨 주시면 확인 후 연락드릴게요.", inq_name: "이름", inq_phone: "연락처", inq_phone_ph: "010-0000-0000", inq_msg: "문의 내용", inq_msg_ph: "어떤 영상을 만들고 싶으신가요? (분야, 길이, 일정 등)", inq_files: "첨부 서류 (선택)", inq_files_hint: "PDF · 문서 · 이미지 · ZIP / 파일당 10MB, 최대 5개(합계 15MB)", inq_consent: "개인정보 수집·이용에 동의합니다. (수집 항목: 이름, 연락처, 문의 내용, 첨부파일 / 이용 목적: 문의 응대 / 응대가 끝나면 파기합니다)", inq_submit: "보내기", inq_sending: "보내는 중…", inq_close: "닫기", inq_ok_title: "문의가 접수되었어요", inq_ok_text: "남겨 주신 연락처로 확인 후 연락드릴게요. 급하시면 카카오톡으로도 남겨 주세요.", inq_done_close: "닫기", inq_kakao: "카카오톡으로도 문의", inq_need: "이름, 연락처, 문의 내용을 입력해 주세요.", inq_phone_bad: "연락처를 다시 확인해 주세요.", inq_file_type: "허용되지 않는 파일 형식이에요: ", inq_file_big: "파일이 너무 커요(파일당 10MB, 합계 15MB): ", inq_file_many: "파일은 최대 5개까지 첨부할 수 있어요.", inq_consent_need: "개인정보 수집·이용에 동의해 주세요.", inq_err_send: "전송하지 못했어요. 잠시 뒤 다시 시도하시거나 카카오톡으로 문의해 주세요.", inq_remove: "삭제", form_btn: "문의 폼 작성하기", k_kakao: "카카오톡", k_telegram: "텔레그램", k_phone: "연락처", k_email: "이메일", copy: "복사", copied: "이메일을 복사했어요",
@@ -291,6 +291,36 @@ function buildRail(list, railEl, isShort) {
     railEl.append(fig);
   });
 }
+/* ---------- 영상 재생 창: 드라이브 플레이어는 폭이 좁으면(약 300px 미만) 화면이 한쪽으로 밀려 까맣게 보여서, 카드 안이 아니라 큰 창에서 재생한다 ---------- */
+const openPlayer = (() => {
+  let dlg = null;
+  return (id, title, vert) => {
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.className = "player";
+      dlg.innerHTML = '<button type="button" class="player__x" aria-label="">×</button><div class="player__box"></div>';
+      document.body.append(dlg);
+      const stop = () => { dlg.querySelector(".player__box").innerHTML = ""; };
+      dlg.addEventListener("close", stop);
+      dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+      dlg.querySelector(".player__x").addEventListener("click", () => dlg.close());
+    }
+    dlg.querySelector(".player__x").setAttribute("aria-label", UI.inq_close);
+    const vw = innerWidth, vh = innerHeight;
+    let w, h;
+    if (vert) { h = Math.min(vh * 0.86, 860, (vw * 0.94) * 16 / 9); w = Math.round(h * 9 / 16); if (w < 340) { w = Math.min(340, vw * 0.96); h = Math.round(w * 16 / 9); } }
+    else { w = Math.min(vw * 0.94, 1000, (vh * 0.8) * 16 / 9); h = Math.round(w * 9 / 16); }
+    const box = dlg.querySelector(".player__box");
+    box.style.width = Math.round(w) + "px"; box.style.height = Math.round(h) + "px";
+    box.innerHTML = "";
+    const f = document.createElement("iframe");
+    f.src = `https://drive.google.com/file/d/${id}/preview`;
+    f.title = title; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true;
+    box.append(f);
+    dlg.showModal();
+  };
+})();
+
 /* ---------- 작업물 갤러리: 장르 탭 + 구글 드라이브 영상 (works.js) ---------- */
 {
   const rail = $("#rail-long"), tabs = $("#genres");
@@ -307,12 +337,7 @@ function buildRail(list, railEl, isShort) {
       media.type = "button"; media.dataset.cursor = "";
       media.setAttribute("aria-label", UI.play(title));
       media.innerHTML = `<img alt="" loading="lazy" decoding="async" width="${vert ? 360 : 640}" height="${vert ? 640 : 360}" src="${thumb(v.id, vert ? 480 : 640)}"><span class="vid__play">${ICON.play}</span>`;
-      media.addEventListener("click", () => {
-        const f = document.createElement("iframe");
-        f.src = `https://drive.google.com/file/d/${v.id}/preview`;
-        f.title = title; f.allow = "autoplay; fullscreen"; f.allowFullscreen = true;
-        const box = el("div", "vid__media"); box.append(f); media.replaceWith(box);
-      }, { once: true });
+      media.addEventListener("click", () => openPlayer(v.id, title, vert));
       fig.append(media);
       fig.append(el("figcaption", null, esc(title)));
       rail.append(fig);
@@ -329,18 +354,20 @@ function buildRail(list, railEl, isShort) {
   $("#folderAll").href = WORKS.folders.ai;
   show(WORKS.genres[0]);
 }
-document.querySelectorAll(".arrow").forEach((b) => {
-  const rail = $(`#rail-${b.dataset.rail}`);
+{ // 작업물 좌우 이동 화살표 (장르를 바꾸거나 창 크기가 바뀌어도 상태를 다시 계산한다)
+  const rail = $("#rail-long"), prev = $(".rail-btn--prev"), next = $(".rail-btn--next");
   const update = () => {
-    const btns = document.querySelectorAll(`.arrow[data-rail="${b.dataset.rail}"]`);
-    btns[0].disabled = rail.scrollLeft < 4;
-    btns[1].disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 4;
+    const max = rail.scrollWidth - rail.clientWidth, can = max > 4;
+    rail.parentElement.classList.toggle("no-scroll", !can);
+    prev.disabled = !can || rail.scrollLeft < 4;
+    next.disabled = !can || rail.scrollLeft > max - 4;
   };
-  b.addEventListener("click", () => rail.scrollBy({ left: Number(b.dataset.dir) * rail.clientWidth * 0.8, behavior: reduceMotion ? "auto" : "smooth" }));
+  [prev, next].forEach((b) => b.addEventListener("click", () => rail.scrollBy({ left: Number(b.dataset.dir) * Math.max(rail.clientWidth * 0.8, 240), behavior: reduceMotion ? "auto" : "smooth" })));
   rail.addEventListener("scroll", update, { passive: true });
   addEventListener("resize", update);
+  if ("ResizeObserver" in window) new ResizeObserver(update).observe(rail);
   update();
-});
+}
 
 const FLAG_KR = `<img class="crow__ico flag" src="assets/flag-kr.svg" alt="" width="45" height="30">`;   // 태극기
 
