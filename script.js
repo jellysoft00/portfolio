@@ -71,7 +71,7 @@ const LANG_PACKS = {
       work2_label: "01 — 작업물 · 쇼츠", work2_h2: "스크롤을 멈추게 하는 쇼츠.", prev_short: "이전 쇼츠", next_short: "다음 쇼츠",
       process_label: "02 — 작업 과정", process_h2: "영상이 완성되는 과정.",
       showcase_cap: "AI 영상 릴 · 눌러서 재생", about_label: "03 — 소개", strengths_aria: "강점",
-      contact_label: "04 — 문의", contact_title: "같이 팡팡 터지는 영상, 만들어 볼까요?",
+      contact_label: "04 — 문의", contact_title: "팡팡 터지는 영상 같이 만들어 볼까요!",
       banner_alt: "BuzzPop · 숏폼 · 롱폼 광고 대행 명함",
       footer_credit: "템플릿: brazilsingh (MIT)", venom_title: "함께 해요 버튼",
       drive_go: "작업물 보러 가기", drive_open: (t) => `${t} 열기 (새 창)`,
@@ -112,7 +112,7 @@ const LANG_PACKS = {
       work2_label: "01 — Work · Shorts", work2_h2: "Shorts that stop the scroll.", prev_short: "Previous shorts", next_short: "Next shorts",
       process_label: "02 — Process", process_h2: "How a video comes together.",
       showcase_cap: "AI video reel · click to play", about_label: "03 — About", strengths_aria: "Strengths",
-      contact_label: "04 — Contact", contact_title: "Shall we make videos that pop?",
+      contact_label: "04 — Contact", contact_title: "Let’s make videos that pop together!",
       banner_alt: "BuzzPop business card · short-form & long-form advertising agency",
       footer_credit: "Template: brazilsingh (MIT)", venom_title: "Collab button",
       drive_go: "View the work", drive_open: (t) => `Open ${t} (new window)`,
@@ -153,7 +153,7 @@ const LANG_PACKS = {
       work2_label: "01​ —​ ​制作物​ ·​ ​ショート", work2_h2: "スクロールを​止める​ショート。", prev_short: "前のショート", next_short: "次のショート",
       process_label: "02​ —​ ​制作の​流れ", process_h2: "映像が​完成​するまで。",
       showcase_cap: "AI映像リール​ ·​ ​クリックで​再生", about_label: "03 — 紹介", strengths_aria: "強み",
-      contact_label: "04​ —​ ​お問い合わせ", contact_title: "一緒に​バズる​映像、​つくりませんか？",
+      contact_label: "04​ —​ ​お問い合わせ", contact_title: "一緒に​バズる​映像、​つくりませんか！",
       banner_alt: "バズる（BuzzPop）· ショート・長尺動画の広告代行 名刺",
       footer_credit: "テンプレート: brazilsingh (MIT)", venom_title: "コラボボタン",
       drive_go: "作品を見る", drive_open: (t) => `${t}を開く（新しいウィンドウ）`,
@@ -216,17 +216,17 @@ document.querySelectorAll(".lang button").forEach((b) => {
 $("#year").textContent = new Date().getFullYear();
 const TOOL_LOGOS = {
   ae: { name: "Adobe After Effects", tile: ["#00005b", "#d291ff"], txt: "Ae" },
-  pr: { name: "Adobe Premiere Pro", tile: ["#00005b", "#9999ff"], txt: "Pr" },
-  ps: { name: "Adobe Photoshop", tile: ["#001e36", "#31a8ff"], txt: "Ps" },
+  pr: { name: "Adobe Premiere Pro", img: "assets/tool-pr.webp", tile: ["#00005b", "#9999ff"], txt: "Pr" },
+  ps: { name: "Adobe Photoshop", img: "assets/tool-ps.webp", tile: ["#001e36", "#31a8ff"], txt: "Ps" },
   ai: { name: "Adobe Illustrator", tile: ["#330000", "#ff9a00"], txt: "Ai" },
-  capcut: { name: "CapCut Pro", tile: ["#241f35", "#d9d2f5"], txt: "Cc" },
-  typecast: { name: "Typecast", tile: ["#a78bfa", "#1a1030"], txt: "Tc" },
+  capcut: { name: "CapCut Pro", img: "assets/tool-capcut.webp", tile: ["#241f35", "#d9d2f5"], txt: "Cc" },
+  typecast: { name: "Typecast", img: "assets/tool-typecast.webp", tile: ["#a78bfa", "#1a1030"], txt: "Tc" },
   davinci: { name: "DaVinci Resolve", svg: '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14171c"/><circle cx="20" cy="14.5" r="7" fill="#e64b3b" opacity=".92"/><circle cx="14" cy="24.5" r="7" fill="#3cb878" opacity=".92"/><circle cx="26" cy="24.5" r="7" fill="#2f8fe0" opacity=".92"/></svg>' },
 };
 CONTENT.tools.forEach((k) => {
   const t = TOOL_LOGOS[k];
   if (!t) return;
-  const li = el("li", "tool", t.svg || `<span class="tool__tile" style="background:${t.tile[0]};color:${t.tile[1]};border-color:${t.tile[1]}">${t.txt}</span>`);
+  const li = el("li", "tool", t.img ? `<img class="tool__img" src="${t.img}" alt="" width="40" height="40" decoding="async">` : t.svg || `<span class="tool__tile" style="background:${t.tile[0]};color:${t.tile[1]};border-color:${t.tile[1]}">${t.txt}</span>`);
   li.title = t.name; li.setAttribute("aria-label", t.name);
   $("#tools").append(li);
 });

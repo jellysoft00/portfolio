@@ -604,3 +604,7 @@ html[lang="ja"] body { line-break: strict; word-break: keep-all; overflow-wrap: 
 html[lang="ja"] :is(h1, h2, h3, .hero__tagline, .contact__title, .about__bio, .contact__sub, .inq__sub, .inq__notice dd) { text-wrap: balance; }
 html[lang="ja"] .contact__title { max-width: 13em; }
 html[lang="ja"] .about__bio { max-width: 28em; }
+
+.tool__img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 22%; }
+
+.tool__img { box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
