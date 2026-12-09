@@ -343,18 +343,25 @@ const player = (() => {
 {
   const rail = $("#rail-long"), tabs = $("#genres");
   const thumb = (id, w) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
+  const items = (g) => (LANG === "ja" && g.itemsJa) || g.items;   // 일본어판 전용 목록이 있으면 그것을
   const show = (g) => {
     const vert = g.ratio === "v";
     rail.innerHTML = "";
     rail.className = `rail ${vert ? "rail--short" : "rail--long"}`;
     rail.scrollLeft = 0;
-    g.items.forEach((v) => {
+    items(g).forEach((v) => {
       const title = v.t[LANG] || v.t.ko;
       const fig = el("figure", "vid");
       const media = el("button", "vid__media");
       media.type = "button"; media.dataset.cursor = "";
       media.setAttribute("aria-label", UI.play(title));
-      media.innerHTML = `<img alt="" loading="lazy" decoding="async" width="${vert ? 360 : 640}" height="${vert ? 640 : 360}" src="${thumb(v.id, vert ? 720 : 1280)}"><span class="vid__play">${ICON.play}</span>`;
+      media.innerHTML = `<img alt="" loading="lazy" decoding="async" width="${vert ? 360 : 640}" height="${vert ? 640 : 360}" src="${v.id ? thumb(v.id, vert ? 720 : 1280) : `https://i.ytimg.com/vi/${v.yt}/${vert ? "hq720" : "maxresdefault"}.jpg`}"><span class="vid__play">${ICON.play}</span>`;
+      if (!v.id) { // 드라이브 파일 없이 유튜브만 있는 영상: 썸네일이 없거나 작으면(120×90) 다음 크기로
+        const img = media.querySelector("img"), tries = ["hqdefault"];
+        const next = () => { if (tries.length) img.src = `https://i.ytimg.com/vi/${v.yt}/${tries.shift()}.jpg`; };
+        img.addEventListener("load", () => { if (img.naturalWidth <= 120) next(); });
+        img.addEventListener("error", next);
+      }
       let hov = null;
       media.addEventListener("pointerenter", () => { hov = setTimeout(() => player.prefetch(v, title, vert), 180); });
       media.addEventListener("pointerleave", () => clearTimeout(hov));
@@ -368,7 +375,7 @@ const player = (() => {
     rail.dispatchEvent(new Event("scroll"));
   };
   WORKS.genres.forEach((g) => {
-    const b = el("button", null, `${esc(g.name[LANG] || g.name.ko)}<span>${g.items.length}</span>`);
+    const b = el("button", null, `${esc(g.name[LANG] || g.name.ko)}<span>${items(g).length}</span>`);
     b.type = "button"; b.dataset.g = g.id; b.dataset.cursor = "";
     b.addEventListener("click", () => show(g));
     tabs.append(b);

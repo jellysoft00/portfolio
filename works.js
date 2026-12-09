@@ -11,6 +11,24 @@ const WORKS = {
   },
   genres: [
     {
+      // 스타 예능 — 맨 앞. yt = 유튜브 쇼츠 ID. items = 한국어·영어판(@ConPop-k), itemsJa = 일본어판(@魂の耳福 · id 없이 yt 만 있으면 유튜브 썸네일)
+      id: "star", ratio: "v",   // v = 세로 9:16 · h = 가로 16:9
+      name: {"ko": "스타 예능", "en": "Star Variety Shorts", "ja": "スターバラエティショート"},
+      items: [
+        { id: "1znXHejocivZK0CsuOWtxefc95Remslf9", yt: "utyGKWk-gvQ", t: {"ko": "USJ 교복 무대, 카르멘만 보였던 이유", "en": "USJ school-uniform stage: why all eyes were on Carmen", "ja": "USJ制服ステージ、カルメンしか目に入らなかった理由"} },
+        { id: "1UmD--iMLjE54u6W3cxMUP8Z4lQFZS2Ta", yt: "xjBbZY5uPYg", t: {"ko": "뮤뱅 MC 방지민이 무대에선 반칙인 이유", "en": "Music Bank MC 방지민: why she is unfair on stage", "ja": "ミュージックバンクMC 방지민、ステージでは反則な理由"} },
+        { id: "18Fp9qiN2KC7JIcVn5Rt6zDgwdD5Zioju", yt: "fr3H83luuoM", t: {"ko": "베이비몬스터 고음에 소름", "en": "BABYMONSTER's high notes give goosebumps", "ja": "BABYMONSTERの高音に鳥肌"} },
+        { id: "1sHcrSdCXso2B7YigtcCIKYUywpgraRyn", yt: "eVZEpfx81Lk", t: {"ko": "빅뱅 기립 라이브 소름", "en": "BIGBANG's standing-ovation live gives chills", "ja": "BIGBANGのスタンディングライブに鳥肌"} },
+      ],
+      itemsJa: [
+        { yt: "W5bZqQC2SYI", t: {"ja": "この歌詞、刺さりすぎる… #BABYMONSTER"} },
+        { yt: "7czOUn0br5c", t: {"ja": "笑った瞬間に空気が変わる女優"} },
+        { yt: "CbqfHCqCovs", t: {"ja": "韓国の番組で全員を沼らせた日本の俳優"} },
+        { yt: "_WLp_ght7do", t: {"ja": "俳優の一言で主題歌つくるの天才すぎる"} },
+        { yt: "0QgL87qy2HM", t: {"ja": "顔面国宝なのに歌まで上手すぎる"} },
+      ],
+    },
+    {
       id: "issue", ratio: "v",   // v = 세로 9:16 · h = 가로 16:9
       name: {"ko": "연예인 이슈 쇼츠", "en": "Celebrity Issue Shorts", "ja": "芸能人トピックショート"},
       items: [
@@ -27,16 +45,6 @@ const WORKS = {
         { id: "1AcZIdYrPYJcQp1pkOUwXI0qf1kON6U9u", t: {"ko": "어깨에 걸었더니 손이 올라온 정체", "en": "어깨에 걸었더니 손이 올라온 정체", "ja": "어깨에 걸었더니 손이 올라온 정체"} },
         { id: "1xsw0-hxKivk8IfdwLXMxPCcGfziU9q1E", t: {"ko": "THIS KEYBOARD SOUND COSTS HOW MUCH?", "en": "THIS KEYBOARD SOUND COSTS HOW MUCH?", "ja": "THIS KEYBOARD SOUND COSTS HOW MUCH?"} },
         { id: "1SqzKfROeTRX_B6Ic14E5GvnVr9k11hDR", t: {"ko": "THIS PINK JELLY ISN'T DYED?!", "en": "THIS PINK JELLY ISN'T DYED?!", "ja": "THIS PINK JELLY ISN'T DYED?!"} },
-      ],
-    },
-    {
-      id: "star", ratio: "v",   // v = 세로 9:16 · h = 가로 16:9
-      name: {"ko": "스타 예능", "en": "Star Variety Shorts", "ja": "スターバラエティショート"},
-      items: [
-        { id: "1znXHejocivZK0CsuOWtxefc95Remslf9", t: {"ko": "USJ 교복 무대, 카르멘만 보였던 이유", "en": "USJ school-uniform stage: why all eyes were on Carmen", "ja": "USJ制服ステージ、カルメンしか目に入らなかった理由"} },
-        { id: "1UmD--iMLjE54u6W3cxMUP8Z4lQFZS2Ta", t: {"ko": "뮤뱅 MC 방지민이 무대에선 반칙인 이유", "en": "Music Bank MC 방지민: why she is unfair on stage", "ja": "ミュージックバンクMC 방지민、ステージでは反則な理由"} },
-        { id: "18Fp9qiN2KC7JIcVn5Rt6zDgwdD5Zioju", t: {"ko": "베이비몬스터 고음에 소름", "en": "BABYMONSTER's high notes give goosebumps", "ja": "BABYMONSTERの高音に鳥肌"} },
-        { id: "1sHcrSdCXso2B7YigtcCIKYUywpgraRyn", t: {"ko": "빅뱅 기립 라이브 소름", "en": "BIGBANG's standing-ovation live gives chills", "ja": "BIGBANGのスタンディングライブに鳥肌"} },
       ],
     },
     {
